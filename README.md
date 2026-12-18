@@ -1,0 +1,53 @@
+# Moon Database Client
+
+Cliente de bases de datos **nativo para Windows**, hecho en Rust. Trabaja con **MySQL, MariaDB y PostgreSQL**, locales o remotos (con TLS), sin instalar nada: un solo `.exe`.
+
+Nace para reemplazar la extensión de VSCode «Database Client» y poder trabajar desde cualquier editor sin abrir VSCode: conexiones guardadas, árbol de objetos, hojas SQL con autocompletado de tus tablas y columnas, y tablas editables que se guardan con **Ctrl + S**.
+
+> Este repositorio solo publica las versiones compiladas. El código fuente es privado.
+
+## Descargar
+
+Entra a [**Releases**](../../releases/latest), descarga `MoonDatabaseClient.exe` y ejecútalo; no necesita instalación. Windows 10 u 11 de 64 bits.
+
+Tus datos (conexiones, historial, consultas guardadas y ajustes) quedan en `%APPDATA%\MoonDatabaseClient\`. Las contraseñas van al Administrador de credenciales de Windows, nunca a un archivo.
+
+## Capturas
+
+| | |
+| --- | --- |
+| ![Diagrama entidad-relación de una tabla con sus vecinas](capturas/diagrama-er.png) | ![Detalle de una fila con todos sus campos](capturas/detalle-de-fila.png) |
+| ER de una tabla y sus relaciones | Detalle de fila y consulta en varias líneas |
+| ![DDL coloreado en el diseñador de tablas](capturas/ddl-coloreado.png) | ![Vista previa de datos de prueba con el tema Día](capturas/datos-de-prueba.png) |
+| Diseñador con el DDL coloreado | Datos de prueba con el tema Día |
+
+## Qué hace
+
+- **Conexiones** agrupadas, con prueba antes de guardar y URL pegada (`mysql://…`, `postgres://…`). Una conexión o base marcada como **producción** pide confirmación antes de modificar datos o estructura.
+- **Árbol** de bases, esquemas, tablas, vistas, procedimientos, funciones y triggers, hasta columnas, índices y triggers de cada tabla.
+- **Hojas SQL** con colores, **autocompletado** de tablas y columnas (también de otras bases y tras un alias), ejecución de la selección, la sentencia del cursor o toda la hoja, y consultas guardadas.
+- **Tablas editables**: consulta editable en varias líneas, paginación numerada, detalle de cada fila, «ver fila relacionada» en las llaves foráneas, formulario para insertar, filtros y orden por columna. **Ctrl + S** guarda todo en una transacción: si algo falla, no se guarda nada.
+- **Secciones de una tabla**: Propiedades, Datos, ER, Datos de prueba, JSON e Historial.
+- **Diseñador de tablas**: DDL, columnas, llaves foráneas, índices, triggers y checks, con el `ALTER` o el `CREATE TABLE` a la vista antes de aplicarlo.
+- **Diagrama ER** de una base o de una tabla, con «Copiar como Mermaid».
+- **Datos de prueba** que respetan tipos, enum, CHECK, únicos y llaves foráneas.
+- **Dump** e **Import SQL**, **importar CSV o JSON** y **exportar** a CSV, Excel (XLSX), JSON, SQL o Markdown.
+- **Generar documento** de la estructura de una base (HTML o Markdown).
+- **Gestor del servidor**: estado, variables y procesos, con cancelar consulta o terminar conexión.
+- Temas **Noche** y **Día**, y cinco temas de color para el SQL.
+
+## Atajos
+
+| Atajo | Acción |
+| --- | --- |
+| Ctrl + Enter | Ejecutar la selección o la sentencia del cursor (en una tabla, aplicar la consulta) |
+| Ctrl + Shift + Enter | Ejecutar toda la hoja |
+| Ctrl + Espacio | Sugerencias |
+| Ctrl + S | Guardar los cambios de la tabla o la hoja |
+| F2 o doble clic | Editar una celda |
+| F5 | Volver a leer la página |
+
+## Créditos
+
+Idea y desarrollo: **Jean Paul Luna Flores**.
+Con Claude Code · Claude Fable 5.2 y Claude Opus 5.5 (Anthropic).
