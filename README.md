@@ -14,6 +14,10 @@ Tus datos (conexiones, historial, consultas guardadas y ajustes) quedan en `%APP
 
 ## Capturas
 
+![Diagrama ER de una base de 41 tablas con las relaciones en tubería](capturas/diagrama-grande.png)
+
+Diagrama ER de una base de 41 tablas y 75 llaves foráneas, con las relaciones en tubería (datos de prueba).
+
 | | |
 | --- | --- |
 | ![Diagrama entidad-relación de una tabla con sus vecinas](capturas/diagrama-er.png) | ![Detalle de una fila con todos sus campos](capturas/detalle-de-fila.png) |
@@ -29,7 +33,7 @@ Tus datos (conexiones, historial, consultas guardadas y ajustes) quedan en `%APP
 - **Tablas editables**: consulta editable en varias líneas, paginación numerada, detalle de cada fila, «ver fila relacionada» en las llaves foráneas, formulario para insertar, filtros y orden por columna. **Ctrl + S** guarda todo en una transacción: si algo falla, no se guarda nada.
 - **Secciones de una tabla**: Propiedades, Datos, ER, Datos de prueba, JSON e Historial.
 - **Diseñador de tablas**: DDL, columnas, llaves foráneas, índices, triggers y checks, con el `ALTER` o el `CREATE TABLE` a la vista antes de aplicarlo.
-- **Diagrama ER** de una base o de una tabla, con «Copiar como Mermaid».
+- **Diagrama ER** de una base o de una tabla, legible aunque la base sea grande: tablas ordenadas para que las líneas se crucen poco, tablas sueltas aparte y relaciones **en tubería** (un tronco por tabla referenciada) o en curvas. Con «Copiar como Mermaid».
 - **Datos de prueba** que respetan tipos, enum, CHECK, únicos y llaves foráneas.
 - **Dump** e **Import SQL**, **importar CSV o JSON** y **exportar** a CSV, Excel (XLSX), JSON, SQL o Markdown.
 - **Generar documento** de la estructura de una base (HTML o Markdown).
