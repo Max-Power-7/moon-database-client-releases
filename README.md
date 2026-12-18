@@ -29,8 +29,8 @@ Diagrama ER de una base de 41 tablas y 75 llaves foráneas, con las relaciones e
 
 - **Conexiones** agrupadas, con prueba antes de guardar y URL pegada (`mysql://…`, `postgres://…`). Una conexión o base marcada como **producción** pide confirmación antes de modificar datos o estructura.
 - **Árbol** de bases, esquemas, tablas, vistas, procedimientos, funciones y triggers, hasta columnas, índices y triggers de cada tabla.
-- **Hojas SQL** con colores, **autocompletado** de tablas y columnas (también de otras bases y tras un alias), ejecución de la selección, la sentencia del cursor o toda la hoja, y consultas guardadas.
-- **Tablas editables**: consulta editable en varias líneas, paginación numerada, detalle de cada fila, «ver fila relacionada» en las llaves foráneas, formulario para insertar, filtros y orden por columna. **Ctrl + S** guarda todo en una transacción: si algo falla, no se guarda nada.
+- **Hojas SQL** con colores, **autocompletado** de tablas y columnas (también de otras bases y tras un alias), **Ctrl + }** o **Ctrl + /** para comentar líneas, ejecución de la selección, la sentencia del cursor o toda la hoja, y consultas guardadas.
+- **Tablas editables**: consulta editable en varias líneas, paginación numerada, detalle de cada fila, «ver fila relacionada» en las llaves foráneas, formulario para insertar, **casillas para marcar filas** y borrarlas juntas, filtros y orden por columna. **Ctrl + S** guarda todo en una transacción: si algo falla, no se guarda nada.
 - **Secciones de una tabla**: Propiedades, Datos, ER, Datos de prueba, JSON e Historial.
 - **Diseñador de tablas**: DDL, columnas, llaves foráneas, índices, triggers y checks, con el `ALTER` o el `CREATE TABLE` a la vista antes de aplicarlo.
 - **Diagrama ER** de una base o de una tabla, legible aunque la base sea grande: tablas ordenadas para que las líneas se crucen poco, tablas sueltas aparte y relaciones **en tubería** (un tronco por tabla referenciada) o en curvas. Con «Copiar como Mermaid».
@@ -47,6 +47,7 @@ Diagrama ER de una base de 41 tablas y 75 llaves foráneas, con las relaciones e
 | Ctrl + Enter | Ejecutar la selección o la sentencia del cursor (en una tabla, aplicar la consulta) |
 | Ctrl + Shift + Enter | Ejecutar toda la hoja |
 | Ctrl + Espacio | Sugerencias |
+| Ctrl + } o Ctrl + / | Comentar o descomentar líneas |
 | Ctrl + S | Guardar los cambios de la tabla o la hoja |
 | F2 o doble clic | Editar una celda |
 | F5 | Volver a leer la página |
