@@ -28,8 +28,11 @@ Diagrama ER de una base de 41 tablas y 75 llaves foráneas, con las relaciones e
 ## Qué hace
 
 - **Conexiones** agrupadas, con prueba antes de guardar y URL pegada (`mysql://…`, `postgres://…`). Una conexión o base marcada como **producción** pide confirmación antes de modificar datos o estructura.
-- **Árbol** de bases, esquemas, tablas, vistas, procedimientos, funciones y triggers, hasta columnas, índices y triggers de cada tabla.
+- **Árbol** que se maneja también con el teclado (flechas, Enter, Inicio y Fin), con bases, esquemas, tablas, vistas, procedimientos, funciones y triggers, hasta columnas, índices y triggers de cada tabla.
 - **Hojas SQL** con colores, **autocompletado** de tablas y columnas (también de otras bases y tras un alias), **Ctrl + }** o **Ctrl + /** para comentar líneas, ejecución de la selección, la sentencia del cursor o toda la hoja, y consultas guardadas.
+- **Editor al estilo VSCode**: números de línea, cursor animado, **formateo** con **Shift + Alt + F**, **errores de sintaxis subrayados** mientras escribes, copiar y mover líneas, RePág y AvPág, pares que se cierran solos y letra con **Ctrl + + / −**. Puede copiar la letra, el cursor y la sangría de tu VSCode.
+- **Archivos .sql**: ábrelos con **Ctrl + O** o arrástralos a la ventana; se guardan con sus saltos de línea originales.
+- **Sesión**: al cerrar y volver a abrir vuelven tus pestañas (también las hojas sin guardar), el árbol desplegado y la ventana como estaba.
 - **Tablas editables**: consulta editable en varias líneas, paginación numerada, detalle de cada fila, «ver fila relacionada» en las llaves foráneas, formulario para insertar, **casillas para marcar filas** y borrarlas juntas, filtros y orden por columna. **Ctrl + S** guarda todo en una transacción: si algo falla, no se guarda nada.
 - **Secciones de una tabla**: Propiedades, Datos, ER, Datos de prueba, JSON e Historial.
 - **Diseñador de tablas**: DDL, columnas, llaves foráneas, índices, triggers y checks, con el `ALTER` o el `CREATE TABLE` a la vista antes de aplicarlo.
@@ -38,7 +41,7 @@ Diagrama ER de una base de 41 tablas y 75 llaves foráneas, con las relaciones e
 - **Dump** e **Import SQL**, **importar CSV o JSON** y **exportar** a CSV, Excel (XLSX), JSON, SQL o Markdown.
 - **Generar documento** de la estructura de una base (HTML o Markdown).
 - **Gestor del servidor**: estado, variables y procesos, con cancelar consulta o terminar conexión.
-- Temas **Noche** y **Día**, y cinco temas de color para el SQL.
+- **20 temas** de interfaz (17 oscuros y 3 claros) y **11 temas** para el código, por separado; tamaño de la interfaz ajustable y pantalla completa con **F11**.
 
 ## Atajos
 
@@ -48,6 +51,13 @@ Diagrama ER de una base de 41 tablas y 75 llaves foráneas, con las relaciones e
 | Ctrl + Shift + Enter | Ejecutar toda la hoja |
 | Ctrl + Espacio | Sugerencias |
 | Ctrl + } o Ctrl + / | Comentar o descomentar líneas |
+| Shift + Alt + F | Formatear el SQL |
+| Shift + Alt + ↑ / ↓ · Alt + ↑ / ↓ | Copiar la línea · moverla |
+| Ctrl + + / − / 0 | Letra del código o de la grilla |
+| Ctrl + O | Abrir un archivo .sql |
+| Ctrl + , | Ajustes |
+| Alt + B | Mostrar u ocultar el panel |
+| F1 | Todos los atajos |
 | Ctrl + S | Guardar los cambios de la tabla o la hoja |
 | F2 o doble clic | Editar una celda |
 | F5 | Volver a leer la página |
