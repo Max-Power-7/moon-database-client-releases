@@ -4,7 +4,9 @@ Cliente de bases de datos **nativo para Windows**, hecho en Rust, con **app para
 
 Nace para reemplazar la extensión de VSCode «Database Client» y poder trabajar desde cualquier editor sin abrir VSCode: conexiones guardadas, árbol de objetos, hojas SQL con autocompletado de tus tablas y columnas, y tablas editables que se guardan con **Ctrl + S**.
 
-> Este repositorio solo publica las versiones compiladas. El código fuente es privado.
+> Este repositorio solo publica las versiones compiladas y su página. El código fuente es privado.
+
+**[Página de presentación](https://max-power-7.github.io/moon-database-client-releases/)**, con las funciones, la instalación y las descargas de los dos programas.
 
 ## Descargar
 
