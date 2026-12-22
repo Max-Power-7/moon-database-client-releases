@@ -1,0 +1,697 @@
+/* Moon Database Client. Noche por defecto; `data-tema="dia"` cambia solo las variables. */
+@font-face {
+    font-family: "Familjen Grotesk";
+    src: url("fuentes/FamiljenGrotesk.ttf");
+    font-weight: 400 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Cascadia Code";
+    src: url("fuentes/CascadiaCode.ttf");
+    font-weight: 200 700;
+    font-display: swap;
+}
+:root {
+    color-scheme: dark;
+    --cielo-1: #0b1220;
+    --cielo-2: #12304a;
+    --cielo-3: #2a6a8c;
+    --mar-1: #174a66;
+    --mar-2: #0d2236;
+    --raya: #5cc8f52e;
+    --fondo: #0d2236;
+    --fondo-2: #0b1220;
+    --panel: #132c44;
+    --linea: #2b4d69;
+    --tinta: #eaf5fb;
+    --tenue: #a9c5d6;
+    --acento: #5cc8f5;
+    --sobre-acento: #06202e;
+    --ambar: #f5b94a;
+    --luna-1: #c8efff;
+    --luna-2: #5cc8f5;
+    --luna-sombra: #1b4059;
+    --crater: #57b9e4;
+    --halo: #5cc8f5;
+    --estrella: 1;
+    --codigo: "Cascadia Code", Consolas, monospace;
+}
+:root[data-tema="dia"] {
+    color-scheme: light;
+    --cielo-1: #a9dcf2;
+    --cielo-2: #cdebf7;
+    --cielo-3: #f3fbfe;
+    --mar-1: #8fd0ea;
+    --mar-2: #d9f0f9;
+    --raya: #ffffffa0;
+    --fondo: #d9f0f9;
+    --fondo-2: #ffffff;
+    --panel: #ffffff;
+    --linea: #a3cfe2;
+    --tinta: #0f2a3d;
+    --tenue: #3f6075;
+    --acento: #0c6f9b;
+    --sobre-acento: #ffffff;
+    --ambar: #8f5c00;
+    --luna-1: #ffffff;
+    --luna-2: #e4f5fc;
+    --luna-sombra: #b9e2f3;
+    --crater: #c3e3f0;
+    --halo: #ffffff;
+    --estrella: 0;
+}
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    background: var(--fondo-2);
+    color: var(--tinta);
+    font:
+        17px/1.55 "Familjen Grotesk",
+        system-ui,
+        sans-serif;
+    overflow-x: clip;
+}
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+h1,
+h2,
+h3 {
+    line-height: 1.05;
+    margin: 0;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+}
+h2 {
+    font-size: clamp(30px, 4.4vw, 50px);
+}
+h3 {
+    font-size: 26px;
+}
+a {
+    color: var(--acento);
+}
+code {
+    font-family: var(--codigo);
+    font-size: 0.88em;
+    overflow-wrap: anywhere;
+}
+:focus-visible {
+    outline: 3px solid var(--ambar);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+[hidden] {
+    display: none !important;
+}
+.saltar {
+    position: absolute;
+    left: -999px;
+    z-index: 9;
+    padding: 12px;
+    background: var(--panel);
+}
+.saltar:focus {
+    left: 12px;
+    top: 12px;
+}
+section,
+footer,
+nav,
+.entrada {
+    padding-inline: max(5vw, 20px, (100vw - 1240px) / 2);
+}
+
+/* Portada: cielo, mar de filas y la luna */
+.portada {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(var(--cielo-1), var(--cielo-2) 45%, var(--cielo-3) calc(100% - 320px));
+}
+.cielo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    opacity: var(--estrella);
+    transition: opacity 0.8s;
+    /* Tenues detrás del texto: una estrella junto a una letra parece una tilde. */
+    mask-image: linear-gradient(90deg, #0003 50%, #000 56%);
+}
+.cielo i {
+    position: absolute;
+    border-radius: 50%;
+    background: #dff4ff;
+    opacity: 0.8;
+}
+.cielo .nueva {
+    animation: caer 0.9s ease-out backwards;
+}
+.mar {
+    position: absolute;
+    inset: auto 0 0;
+    height: 320px;
+    z-index: -2;
+    background:
+        linear-gradient(var(--raya) 1px, transparent 1px) 0 12px / 100% 200px no-repeat,
+        linear-gradient(var(--raya) 1px, transparent 1px) 0 30px / 100% 200px no-repeat,
+        linear-gradient(var(--raya) 1px, transparent 1px) 0 56px / 100% 200px no-repeat,
+        linear-gradient(var(--raya) 1px, transparent 1px) 0 92px / 100% 200px no-repeat,
+        linear-gradient(var(--raya) 1px, transparent 1px) 0 140px / 100% 200px no-repeat,
+        linear-gradient(var(--mar-1), var(--mar-2));
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 24px;
+    padding-block: 14px;
+}
+nav a {
+    color: var(--tinta);
+    text-decoration: none;
+    padding: 10px 0;
+}
+nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 19px;
+    margin-right: auto;
+}
+nav button {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+nav svg {
+    display: block;
+    margin: auto;
+    width: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+/* Como en Moon, el botón muestra adónde se pasa: sol de noche y luna de día. */
+:root:not([data-tema="dia"]) nav svg:last-child,
+[data-tema="dia"] nav svg:first-child {
+    display: none;
+}
+.entrada {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 40px;
+    min-height: 740px;
+}
+.texto {
+    align-self: center;
+    padding-block: 0 200px;
+}
+.texto h1 {
+    font-size: clamp(40px, 5.6vw, 72px);
+    margin-bottom: 22px;
+}
+.texto p {
+    font-size: 20px;
+    max-width: 33em;
+    margin: 0 0 30px;
+}
+.botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+.boton {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 14px;
+    background: var(--acento);
+    color: var(--sobre-acento);
+    border: 2px solid var(--acento);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: transform 0.15s;
+}
+.boton:hover {
+    transform: translateY(-2px);
+}
+.boton small {
+    display: block;
+    font-weight: 500;
+    font-size: 14px;
+}
+.segundo {
+    background: var(--panel);
+    color: var(--tinta);
+}
+.escena {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 740px;
+}
+.luna {
+    width: min(370px, 100%);
+    margin-top: -24px;
+}
+.halo {
+    opacity: var(--luz, 0.8);
+}
+.reflejo {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 770px;
+    height: 320px;
+    translate: -50% 0;
+    z-index: -1;
+    fill: var(--luna-1);
+    opacity: var(--luz, 0.8);
+}
+.reflejo .ambar {
+    fill: #f5b94a;
+}
+.hoja {
+    width: min(460px, 100%);
+    margin-bottom: 128px;
+    border: 1px solid var(--linea);
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: 0 18px 50px #04101c73;
+    overflow: hidden;
+}
+.hoja p {
+    margin: 0;
+    padding: 9px 18px;
+}
+.pestana {
+    font-size: 14px;
+    background: var(--fondo-2);
+    border-top: 3px solid var(--acento);
+}
+.hoja ol {
+    list-style: none;
+    margin: 0;
+    padding: 6px 0;
+}
+.hoja button {
+    display: block;
+    width: 100%;
+    padding: 6px 18px;
+    border: 0;
+    background: none;
+    color: var(--tinta);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.hoja button:hover {
+    background: color-mix(in srgb, var(--acento) 14%, transparent);
+}
+.hoja .ver {
+    display: block;
+    font-size: 13px;
+    color: var(--tenue);
+}
+.hoja .ver::before {
+    content: "";
+    display: inline-block;
+    margin-right: 6px;
+    border-left: 8px solid var(--acento);
+    border-block: 5px solid transparent;
+}
+.hoja code {
+    font-size: 14.5px;
+}
+.hoja b {
+    color: var(--acento);
+    font-weight: 500;
+}
+.hoja i {
+    color: var(--ambar);
+    font-style: normal;
+}
+.hoja .resultado {
+    border-top: 1px solid var(--linea);
+    font-size: 15px;
+    color: var(--tenue);
+}
+
+/* Windows y Android juntos */
+.muestra {
+    position: relative;
+    background: linear-gradient(var(--mar-2), var(--fondo-2));
+    padding-block: 56px 40px;
+}
+.ventana,
+.telefono,
+.panel img {
+    border: 1px solid var(--linea);
+    border-radius: 12px;
+}
+.ventana {
+    width: 90%;
+}
+.telefono {
+    position: absolute;
+    right: max(5vw, 20px, (100vw - 1240px) / 2);
+    bottom: 74px;
+    width: min(23%, 270px);
+    border: 6px solid #05090f;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px #04101c99;
+}
+.muestra p {
+    color: var(--tenue);
+    margin: 22px 0 0;
+}
+
+/* Funciones */
+.funciones {
+    padding-block: 64px;
+}
+.fichas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0;
+}
+.fichas button {
+    min-height: 46px;
+    padding: 8px 20px;
+    border: 1px solid var(--linea);
+    border-radius: 12px;
+    background: none;
+    color: var(--tinta);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.fichas button:hover {
+    border-color: var(--acento);
+}
+.fichas [aria-selected="true"] {
+    background: var(--acento);
+    border-color: var(--acento);
+    color: var(--sobre-acento);
+}
+.panel {
+    margin-bottom: 28px;
+}
+.panel div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    gap: 8px 40px;
+    margin-bottom: 26px;
+}
+.panel p {
+    margin: 0;
+}
+.panel img {
+    width: 100%;
+}
+.ademas {
+    max-width: 62em;
+    color: var(--tenue);
+    margin: 0;
+}
+
+/* Cuidado de los datos: campo de color de borde a borde */
+.cuidado {
+    background: #5cc8f5;
+    color: #06202e;
+    padding-block: 64px;
+}
+.cuidado dl {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    margin: 36px 0 0;
+}
+.cuidado dt {
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+.cuidado dd {
+    margin: 0;
+}
+
+/* Android */
+.android {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 56px;
+    align-items: center;
+    background: var(--fondo);
+    padding-block: 72px;
+}
+.intro p {
+    margin: 20px 0 0;
+}
+.nota {
+    color: var(--tenue);
+}
+.telefonos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+.telefonos figure {
+    margin: 0;
+}
+.telefonos figure:nth-child(2) {
+    margin-top: 36px;
+}
+.telefonos img {
+    border: 5px solid #05090f;
+    border-radius: 26px;
+}
+.telefonos figcaption {
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Descargas */
+.descargar,
+.preguntas {
+    padding-block: 72px;
+}
+.equipos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 32px 0 20px;
+}
+.equipos article {
+    padding: 30px;
+    border-radius: 20px;
+    background: var(--panel);
+    border: 1px solid var(--linea);
+}
+.equipos h3 {
+    font-size: 32px;
+}
+.equipos ol {
+    margin: 22px 0;
+    padding-left: 1.3em;
+}
+.equipos li {
+    margin-bottom: 8px;
+}
+summary {
+    cursor: pointer;
+    padding: 10px 0;
+}
+.equipos details code {
+    display: block;
+    font-size: 13px;
+}
+.preguntas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 40px;
+    padding-top: 0;
+}
+.preguntas details {
+    border-bottom: 1px solid var(--linea);
+}
+.preguntas summary {
+    font-size: 20px;
+    font-weight: 600;
+    padding: 16px 0;
+}
+.preguntas details p {
+    margin: 0 0 20px;
+    max-width: 42em;
+}
+footer {
+    background: var(--fondo);
+    padding-block: 34px;
+    font-size: 15px;
+}
+footer p {
+    margin: 0 0 8px;
+}
+
+/* Página no encontrada */
+.perdida main {
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    padding: 24px;
+}
+
+@media (max-width: 900px) {
+    .cielo {
+        mask-image: linear-gradient(#0003 44%, #000 50%);
+    }
+    .entrada,
+    .panel div,
+    .android,
+    .preguntas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .entrada {
+        gap: 0;
+        min-height: 0;
+    }
+    .texto {
+        padding-block: 28px 20px;
+    }
+    .escena {
+        min-height: 660px;
+    }
+    .luna {
+        max-height: 300px;
+    }
+    .cuidado dl {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .preguntas {
+        gap: 18px;
+    }
+    .android {
+        gap: 36px;
+    }
+}
+@media (max-width: 600px) {
+    nav {
+        gap: 0 20px;
+    }
+    .marca {
+        width: calc(100% - 64px);
+    }
+    nav button {
+        order: 1;
+        margin-left: auto;
+    }
+    nav a:not(.marca) {
+        order: 2;
+    }
+    nav a:nth-of-type(2) {
+        margin-left: 0;
+    }
+    .boton {
+        width: 100%;
+    }
+    .hoja code {
+        font-size: 13px;
+    }
+    .ventana {
+        width: 100%;
+    }
+    .telefono {
+        width: 32%;
+        border-width: 4px;
+        border-radius: 18px;
+        bottom: 30px;
+    }
+    .muestra {
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 60px;
+    }
+    .muestra p {
+        order: -1;
+        margin: 0 0 80px;
+    }
+    .equipos,
+    .cuidado dl {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .equipos article {
+        padding: 22px;
+    }
+    .telefonos {
+        gap: 10px;
+    }
+    .telefonos img {
+        border-width: 3px;
+        border-radius: 14px;
+    }
+}
+
+/* Movimiento: el reflejo titila y las estrellas nuevas caen a su sitio */
+@keyframes titilar {
+    50% {
+        opacity: 0.25;
+    }
+}
+@keyframes caer {
+    from {
+        transform: translate(70px, -120px) scale(3);
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .reflejo rect {
+        animation: titilar 5s ease-in-out infinite;
+    }
+    .reflejo .o1 {
+        animation-delay: -1s;
+    }
+    .reflejo .o2 {
+        animation-delay: -2.1s;
+    }
+    .reflejo .o3 {
+        animation-delay: -3.3s;
+    }
+    .reflejo .o4 {
+        animation-delay: -4.2s;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

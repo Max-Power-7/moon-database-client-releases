@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Moon Database Client · MySQL, MariaDB y PostgreSQL en Windows y Android</title>
+        <meta
+            name="description"
+            content="Cliente gratuito de MySQL, MariaDB y PostgreSQL para Windows y Android: hojas SQL con sugerencias, tablas editables, diseñador y diagrama ER. Sin instalar nada en la PC y sin crear una cuenta." />
+        <meta name="theme-color" content="#0b1220" />
+        <link rel="canonical" href="https://max-power-7.github.io/moon-database-client-releases/" />
+        <link rel="icon" href="/moon-database-client-releases/imagenes/icono.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/moon-database-client-releases/imagenes/icono-180.png" />
+        <!-- Vista previa al compartir (en el HTML inicial: los rastreadores no ejecutan JavaScript). -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Moon Database Client" />
+        <meta property="og:locale" content="es_LA" />
+        <meta property="og:title" content="Moon Database Client: Tus bases de datos, en la PC y en el teléfono" />
+        <meta
+            property="og:description"
+            content="Cliente gratuito de MySQL, MariaDB y PostgreSQL para Windows y Android: hojas SQL con sugerencias, tablas editables, diseñador y diagrama ER. Sin instalar nada en la PC y sin crear una cuenta." />
+        <meta property="og:url" content="https://max-power-7.github.io/moon-database-client-releases/" />
+        <meta
+            property="og:image"
+            content="https://max-power-7.github.io/moon-database-client-releases/imagenes/og.jpg" />
+        <meta
+            property="og:image:secure_url"
+            content="https://max-power-7.github.io/moon-database-client-releases/imagenes/og.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Una luna celeste sobre un mar hecho de filas de una tabla" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Moon Database Client: Tus bases de datos, en la PC y en el teléfono" />
+        <meta
+            name="twitter:description"
+            content="Cliente gratuito de MySQL, MariaDB y PostgreSQL para Windows y Android: hojas SQL con sugerencias, tablas editables, diseñador y diagrama ER. Sin instalar nada en la PC y sin crear una cuenta." />
+        <meta
+            name="twitter:image"
+            content="https://max-power-7.github.io/moon-database-client-releases/imagenes/og.jpg" />
+        <link rel="preload" href="/moon-database-client-releases/fuentes/FamiljenGrotesk.ttf" as="font" type="font/ttf" crossorigin />
+        <script src="/moon-database-client-releases/tema.js?v=6024c49f"></script>
+        <link rel="stylesheet" href="/moon-database-client-releases/landing.css?v=6024c49f" />
+        <script src="/moon-database-client-releases/landing.js?v=6024c49f" defer></script>
+    </head>
+    <body>
+        <a class="saltar" href="#contenido">Saltar al contenido</a>
+        <header class="portada">
+            <div class="cielo" id="estrellas" aria-hidden="true">
+                <i data-x="23.9" data-y="69.3" data-t="2.0"></i><i data-x="92.7" data-y="1.6" data-t="2.5"></i
+                ><i data-x="36.1" data-y="1.7" data-t="1.1"></i><i data-x="98.4" data-y="75.3" data-t="1.9"></i
+                ><i data-x="45.2" data-y="35.7" data-t="2.0"></i><i data-x="77.7" data-y="56.5" data-t="1.7"></i
+                ><i data-x="47.4" data-y="63.4" data-t="1.6"></i><i data-x="48.2" data-y="3.5" data-t="2.3"></i
+                ><i data-x="83.4" data-y="20.5" data-t="1.3"></i><i data-x="98.2" data-y="5.1" data-t="1.8"></i
+                ><i data-x="45.6" data-y="4.3" data-t="1.2"></i><i data-x="62.2" data-y="55.8" data-t="1.1"></i
+                ><i data-x="60.6" data-y="70.6" data-t="1.5"></i><i data-x="59.1" data-y="20.1" data-t="1.5"></i
+                ><i data-x="51.2" data-y="50.1" data-t="1.5"></i><i data-x="15.8" data-y="65.5" data-t="2.1"></i
+                ><i data-x="37.9" data-y="77.6" data-t="1.8"></i><i data-x="17.8" data-y="13.1" data-t="2.6"></i
+                ><i data-x="58.8" data-y="31.1" data-t="1.3"></i><i data-x="43.4" data-y="8.3" data-t="1.0"></i
+                ><i data-x="69.2" data-y="54.6" data-t="1.2"></i><i data-x="54.3" data-y="52.9" data-t="2.5"></i
+                ><i data-x="37.1" data-y="24.2" data-t="2.1"></i><i data-x="82.9" data-y="32.0" data-t="1.8"></i
+                ><i data-x="78.6" data-y="73.7" data-t="1.6"></i><i data-x="88.5" data-y="10.1" data-t="1.5"></i
+                ><i data-x="95.0" data-y="50.4" data-t="1.4"></i><i data-x="5.2" data-y="15.9" data-t="2.4"></i
+                ><i data-x="76.0" data-y="10.3" data-t="1.9"></i><i data-x="75.6" data-y="25.0" data-t="1.6"></i
+                ><i data-x="35.2" data-y="10.0" data-t="2.5"></i><i data-x="20.4" data-y="47.1" data-t="2.2"></i
+                ><i data-x="44.0" data-y="14.1" data-t="1.9"></i><i data-x="33.7" data-y="3.9" data-t="1.7"></i
+                ><i data-x="46.6" data-y="53.7" data-t="2.5"></i><i data-x="77.4" data-y="11.6" data-t="2.2"></i
+                ><i data-x="58.5" data-y="2.7" data-t="2.3"></i><i data-x="82.3" data-y="36.9" data-t="2.4"></i
+                ><i data-x="5.7" data-y="53.4" data-t="1.7"></i><i data-x="99.5" data-y="69.1" data-t="1.3"></i
+                ><i data-x="28.2" data-y="62.9" data-t="2.4"></i><i data-x="98.5" data-y="73.2" data-t="1.0"></i
+                ><i data-x="88.4" data-y="12.1" data-t="2.7"></i><i data-x="24.1" data-y="70.4" data-t="2.4"></i
+                ><i data-x="64.8" data-y="36.9" data-t="1.6"></i><i data-x="18.6" data-y="0.7" data-t="1.0"></i
+                ><i data-x="13.5" data-y="55.0" data-t="1.1"></i><i data-x="36.6" data-y="31.0" data-t="2.7"></i
+                ><i data-x="18.9" data-y="36.2" data-t="1.9"></i><i data-x="40.8" data-y="34.9" data-t="1.1"></i
+                ><i data-x="67.7" data-y="11.8" data-t="1.8"></i><i data-x="18.0" data-y="53.4" data-t="2.3"></i
+                ><i data-x="43.2" data-y="4.8" data-t="2.6"></i><i data-x="8.5" data-y="39.0" data-t="1.3"></i
+                ><i data-x="84.5" data-y="21.7" data-t="2.1"></i><i data-x="46.2" data-y="14.2" data-t="1.6"></i
+                ><i data-x="68.2" data-y="16.5" data-t="1.0"></i><i data-x="78.8" data-y="36.9" data-t="2.0"></i
+                ><i data-x="76.3" data-y="34.4" data-t="1.5"></i><i data-x="20.5" data-y="73.4" data-t="2.3"></i
+                ><i data-x="2.8" data-y="18.1" data-t="1.9"></i><i data-x="5.9" data-y="33.7" data-t="2.5"></i
+                ><i data-x="42.7" data-y="70.0" data-t="1.0"></i><i data-x="98.9" data-y="12.5" data-t="1.7"></i
+                ><i data-x="93.6" data-y="12.6" data-t="1.2"></i><i data-x="94.5" data-y="5.9" data-t="1.6"></i
+                ><i data-x="3.3" data-y="35.1" data-t="1.3"></i><i data-x="68.2" data-y="70.5" data-t="1.7"></i
+                ><i data-x="5.9" data-y="65.2" data-t="1.8"></i><i data-x="1.7" data-y="32.9" data-t="2.3"></i
+                ><i data-x="28.9" data-y="23.4" data-t="2.0"></i><i data-x="86.1" data-y="75.5" data-t="2.1"></i
+                ><i data-x="10.8" data-y="0.2" data-t="1.3"></i><i data-x="94.0" data-y="38.6" data-t="2.4"></i
+                ><i data-x="69.2" data-y="52.1" data-t="1.3"></i><i data-x="65.7" data-y="11.3" data-t="1.1"></i
+                ><i data-x="90.7" data-y="36.3" data-t="1.6"></i><i data-x="86.8" data-y="61.0" data-t="2.0"></i
+                ><i data-x="0.4" data-y="24.4" data-t="2.4"></i><i data-x="91.1" data-y="57.0" data-t="1.5"></i
+                ><i data-x="97.5" data-y="0.0" data-t="2.7"></i><i data-x="23.5" data-y="34.0" data-t="2.5"></i
+                ><i data-x="41.4" data-y="44.0" data-t="2.2"></i><i data-x="84.8" data-y="30.3" data-t="1.4"></i
+                ><i data-x="26.1" data-y="22.4" data-t="1.7"></i><i data-x="71.5" data-y="62.2" data-t="1.7"></i
+                ><i data-x="12.0" data-y="51.2" data-t="1.7"></i><i data-x="66.0" data-y="58.8" data-t="1.3"></i
+                ><i data-x="88.3" data-y="54.9" data-t="1.8"></i><i data-x="41.8" data-y="19.0" data-t="1.2"></i>
+            </div>
+            <div class="mar" aria-hidden="true"></div>
+            <nav aria-label="Principal">
+                <a class="marca" href="#contenido"
+                    ><img src="/moon-database-client-releases/imagenes/icono.svg" width="36" height="36" alt="" />Moon Database Client</a
+                >
+                <a href="#funciones">Funciones</a><a href="#android">Android</a><a href="#descargar">Descargar</a>
+                <button type="button" id="tema" aria-label="Cambiar a día">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4.5" />
+                        <path
+                            d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" /></svg
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19.5 14.5A8 8 0 1 1 10 4.2a6.4 6.4 0 0 0 9.5 10.3Z" />
+                    </svg>
+                </button>
+            </nav>
+            <div class="entrada" id="contenido">
+                <div class="texto">
+                    <h1>Tus bases de datos, en la PC y en el teléfono</h1>
+                    <p>
+                        Moon es un cliente gratuito de <b>MySQL, MariaDB y PostgreSQL</b>. Consulta, corrige una fila o
+                        revisa tu servidor desde Windows, y sigue desde Android.
+                    </p>
+                    <div class="botones">
+                        <a
+                            class="boton"
+                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/v1.6.0/MoonDatabaseClient.exe"
+                            >Descargar para Windows<small>1.6.0 · 18 MB · un solo .exe</small></a
+                        >
+                        <a
+                            class="boton segundo"
+                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.0.0/MoonDatabaseClient-1.0.0.apk"
+                            >Descargar para Android<small>1.0.0 · 24 MB · Android 7 o posterior</small></a
+                        >
+                    </div>
+                </div>
+                <div class="escena">
+                    <svg class="luna" viewBox="-200 -200 400 400" role="img" aria-label="Luna creciente">
+                        <defs>
+                            <radialGradient id="halo">
+                                <stop offset=".45" stop-color="var(--halo)" stop-opacity=".5" />
+                                <stop offset="1" stop-color="var(--halo)" stop-opacity="0" />
+                            </radialGradient>
+                            <linearGradient id="piel" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="var(--luna-1)" />
+                                <stop offset="1" stop-color="var(--luna-2)" />
+                            </linearGradient>
+                            <clipPath id="luz">
+                                <path id="fase" d="M0-120A120 120 0 0 0 0 120A66 120 0 0 1 0-120Z" />
+                            </clipPath>
+                        </defs>
+                        <circle class="halo" r="200" fill="url(#halo)" />
+                        <circle r="120" fill="var(--luna-sombra)" />
+                        <g transform="rotate(-32)">
+                            <g clip-path="url(#luz)">
+                                <circle r="120" fill="url(#piel)" />
+                                <g fill="var(--crater)">
+                                    <circle cx="-72" cy="-38" r="17" />
+                                    <circle cx="-84" cy="26" r="10" />
+                                    <circle cx="-46" cy="64" r="22" />
+                                    <circle cx="-28" cy="-78" r="11" />
+                                    <circle cx="24" cy="-34" r="28" />
+                                    <circle cx="52" cy="48" r="16" />
+                                    <circle cx="4" cy="30" r="9" />
+                                    <circle cx="76" cy="-22" r="9" />
+                                </g>
+                            </g>
+                        </g>
+                    </svg>
+                    <svg class="reflejo" viewBox="0 0 600 250" aria-hidden="true">
+                        <rect class="o1" x="292.0" y="4.0" width="19.5" height="3.0" rx="1.0" opacity="0.95" />
+                        <rect class="o1" x="354.0" y="4.0" width="16.5" height="3.0" rx="1.0" opacity="0.28" />
+                        <rect class="o4" x="271.9" y="11.3" width="26.8" height="3.9" rx="1.3" opacity="0.90" />
+                        <rect class="o0" x="306.3" y="11.3" width="24.8" height="3.9" rx="1.3" opacity="0.84" />
+                        <rect class="o2" x="183.1" y="24.6" width="25.1" height="4.8" rx="1.6" opacity="0.36" />
+                        <rect class="ambar o3" x="220.9" y="24.6" width="24.8" height="4.8" rx="1.6" opacity="0.60" />
+                        <rect class="ambar o1" x="258.7" y="24.6" width="26.9" height="4.8" rx="1.6" opacity="0.84" />
+                        <rect class="o3" x="334.3" y="24.6" width="24.5" height="4.8" rx="1.6" opacity="0.67" />
+                        <rect class="o2" x="372.1" y="24.6" width="29.4" height="4.8" rx="1.6" opacity="0.43" />
+                        <rect class="o0" x="409.9" y="24.6" width="20.2" height="4.8" rx="1.6" opacity="0.19" />
+                        <rect class="o4" x="206.3" y="41.8" width="22.8" height="5.7" rx="1.9" opacity="0.58" />
+                        <rect class="o3" x="247.5" y="41.8" width="31.1" height="5.7" rx="1.9" opacity="0.81" />
+                        <rect class="ambar o3" x="288.7" y="41.8" width="27.3" height="5.7" rx="1.9" opacity="0.96" />
+                        <rect class="o1" x="329.9" y="41.8" width="22.2" height="5.7" rx="1.9" opacity="0.73" />
+                        <rect class="o3" x="192.9" y="62.2" width="25.7" height="6.6" rx="2.2" opacity="0.57" />
+                        <rect class="ambar o4" x="237.5" y="62.2" width="26.6" height="6.6" rx="2.2" opacity="0.79" />
+                        <rect class="ambar o1" x="282.1" y="62.2" width="26.2" height="6.6" rx="2.2" opacity="0.99" />
+                        <rect class="ambar o3" x="326.7" y="62.2" width="24.6" height="6.6" rx="2.2" opacity="0.77" />
+                        <rect class="o4" x="228.4" y="85.3" width="39.0" height="7.5" rx="2.5" opacity="0.78" />
+                        <rect class="o4" x="276.4" y="85.3" width="30.2" height="7.5" rx="2.5" opacity="0.99" />
+                        <rect class="o1" x="372.4" y="85.3" width="31.0" height="7.5" rx="2.5" opacity="0.58" />
+                        <rect class="ambar o4" x="420.4" y="85.3" width="27.8" height="7.5" rx="2.5" opacity="0.37" />
+                        <rect class="o2" x="168.4" y="110.9" width="28.0" height="8.4" rx="2.8" opacity="0.56" />
+                        <rect class="o0" x="271.2" y="110.9" width="36.5" height="8.4" rx="2.8" opacity="0.98" />
+                        <rect class="o1" x="374.0" y="110.9" width="38.9" height="8.4" rx="2.8" opacity="0.60" />
+                        <rect class="o0" x="476.8" y="110.9" width="29.3" height="8.4" rx="2.8" opacity="0.18" />
+                        <rect class="o1" x="102.2" y="138.7" width="34.1" height="9.3" rx="3.1" opacity="0.34" />
+                        <rect class="o3" x="211.8" y="138.7" width="29.2" height="9.3" rx="3.1" opacity="0.76" />
+                        <rect class="o2" x="266.6" y="138.7" width="32.7" height="9.3" rx="3.1" opacity="0.97" />
+                        <rect class="ambar o2" x="321.4" y="138.7" width="36.2" height="9.3" rx="3.1" opacity="0.82" />
+                        <rect class="o4" x="376.2" y="138.7" width="41.1" height="9.3" rx="3.1" opacity="0.62" />
+                        <rect class="o1" x="431.0" y="138.7" width="43.3" height="9.3" rx="3.1" opacity="0.41" />
+                        <rect class="o1" x="204.2" y="168.6" width="32.6" height="10.2" rx="3.4" opacity="0.76" />
+                        <rect class="ambar o0" x="262.4" y="168.6" width="32.8" height="10.2" rx="3.4" opacity="0.96" />
+                        <rect class="o1" x="320.6" y="168.6" width="51.5" height="10.2" rx="3.4" opacity="0.83" />
+                        <rect class="o3" x="196.9" y="200.4" width="43.9" height="11.1" rx="3.7" opacity="0.75" />
+                        <rect class="o2" x="258.5" y="200.4" width="55.5" height="11.1" rx="3.7" opacity="0.96" />
+                        <rect class="o1" x="320.1" y="200.4" width="50.9" height="11.1" rx="3.7" opacity="0.84" />
+                        <rect class="o0" x="381.7" y="200.4" width="36.9" height="11.1" rx="3.7" opacity="0.64" />
+                        <rect class="ambar o4" x="60.0" y="234.0" width="48.1" height="12.0" rx="4.0" opacity="0.34" />
+                        <rect class="o4" x="125.0" y="234.0" width="55.9" height="12.0" rx="4.0" opacity="0.55" />
+                        <rect class="ambar o0" x="190.0" y="234.0" width="40.9" height="12.0" rx="4.0" opacity="0.75" />
+                        <rect class="o0" x="255.0" y="234.0" width="41.6" height="12.0" rx="4.0" opacity="0.95" />
+                        <rect class="o2" x="320.0" y="234.0" width="60.0" height="12.0" rx="4.0" opacity="0.84" />
+                        <rect class="ambar o1" x="450.0" y="234.0" width="35.0" height="12.0" rx="4.0" opacity="0.44" />
+                    </svg>
+                    <div class="hoja" id="hoja">
+                        <p class="pestana">cielo.sql</p>
+                        <ol>
+                            <li>
+                                <button type="button" data-orden="luna">
+                                    <span class="ver">Ejecutar</span
+                                    ><code><b>UPDATE</b> cielo <b>SET</b> luna = <i>'llena'</i>;</code>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" data-orden="estrellas">
+                                    <span class="ver">Ejecutar</span
+                                    ><code><b>INSERT INTO</b> cielo <b>SELECT</b> * <b>FROM</b> deseos;</code>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" data-orden="hora">
+                                    <span class="ver">Ejecutar</span
+                                    ><code><b>UPDATE</b> cielo <b>SET</b> hora = <i>'día'</i>;</code>
+                                </button>
+                            </li>
+                        </ol>
+                        <p class="resultado" id="resultado" role="status">Toca una sentencia para ejecutarla.</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main>
+            <section class="muestra" aria-label="Moon en Windows y en Android">
+                <img
+                    class="ventana"
+                    src="/moon-database-client-releases/imagenes/tablas.webp"
+                    width="1360"
+                    height="820"
+                    alt="Moon en Windows con una tabla de reservas abierta y cambios sin guardar" />
+                <img
+                    class="telefono"
+                    src="/moon-database-client-releases/imagenes/android-tabla.webp"
+                    width="540"
+                    height="1200"
+                    alt="La misma tabla de reservas en la app de Android" />
+                <p>La misma tabla en Windows y en Android. Todas las capturas usan datos inventados.</p>
+            </section>
+
+            <section class="funciones" id="funciones">
+                <h2>Lo que usas a diario, en un solo programa</h2>
+                <div class="fichas" role="tablist" aria-label="Funciones">
+                    <button type="button" role="tab" id="t-hojas" aria-controls="p-hojas" aria-selected="true">
+                        Hojas SQL</button
+                    ><button type="button" role="tab" id="t-tablas" aria-controls="p-tablas" aria-selected="false">
+                        Tablas</button
+                    ><button type="button" role="tab" id="t-diagrama" aria-controls="p-diagrama" aria-selected="false">
+                        Diagrama ER</button
+                    ><button
+                        type="button"
+                        role="tab"
+                        id="t-disenador"
+                        aria-controls="p-disenador"
+                        aria-selected="false">
+                        Diseñador</button
+                    ><button
+                        type="button"
+                        role="tab"
+                        id="t-simulados"
+                        aria-controls="p-simulados"
+                        aria-selected="false">
+                        Datos de prueba</button
+                    ><button type="button" role="tab" id="t-grupos" aria-controls="p-grupos" aria-selected="false">
+                        Pestañas
+                    </button>
+                </div>
+                <article class="panel" role="tabpanel" id="p-hojas" aria-labelledby="t-hojas">
+                    <div>
+                        <h3>Escribe con sugerencias de tus tablas</h3>
+                        <p>
+                            Autocompleta tablas y columnas, también de otras bases y después de un alias. Subraya los
+                            errores de sintaxis mientras escribes y pone «Ejecutar» sobre cada sentencia.
+                        </p>
+                    </div>
+                    <img
+                        src="/moon-database-client-releases/imagenes/hojas.webp"
+                        width="1360"
+                        height="820"
+                        alt="Hoja SQL con la lista de sugerencias de columnas abierta"
+                        loading="lazy" />
+                </article>
+                <article class="panel" role="tabpanel" id="p-tablas" aria-labelledby="t-tablas">
+                    <div>
+                        <h3>Edita las filas y guarda todo junto</h3>
+                        <p>
+                            Cambia celdas, agrega filas, ordena y filtra por columna. Al guardar, los cambios van en una
+                            sola transacción: si uno falla, no se aplica ninguno.
+                        </p>
+                    </div>
+                    <img
+                        src="/moon-database-client-releases/imagenes/tablas.webp"
+                        width="1360"
+                        height="820"
+                        alt="Tabla de reservas con cinco cambios sin guardar y una fila nueva"
+                        loading="lazy" />
+                </article>
+                <article class="panel" role="tabpanel" id="p-diagrama" aria-labelledby="t-diagrama">
+                    <div>
+                        <h3>Mira cómo se relaciona todo</h3>
+                        <p>
+                            Tablas ordenadas para que las líneas se crucen poco, aun en bases grandes. Este ejemplo
+                            tiene 41 tablas y 75 relaciones, y se copia como Mermaid.
+                        </p>
+                    </div>
+                    <img
+                        src="/moon-database-client-releases/imagenes/diagrama.webp"
+                        width="1360"
+                        height="820"
+                        alt="Diagrama entidad-relación de una base con 41 tablas"
+                        loading="lazy" />
+                </article>
+                <article class="panel" role="tabpanel" id="p-disenador" aria-labelledby="t-disenador">
+                    <div>
+                        <h3>Cambia una tabla viendo el SQL</h3>
+                        <p>
+                            Columnas, llaves foráneas, índices, triggers y checks. Ves el ALTER o el CREATE TABLE
+                            completo antes de aplicarlo.
+                        </p>
+                    </div>
+                    <img
+                        src="/moon-database-client-releases/imagenes/disenador.webp"
+                        width="1360"
+                        height="820"
+                        alt="Diseñador de tablas con el SQL coloreado"
+                        loading="lazy" />
+                </article>
+                <article class="panel" role="tabpanel" id="p-simulados" aria-labelledby="t-simulados">
+                    <div>
+                        <h3>Llena una tabla con datos creíbles</h3>
+                        <p>
+                            Genera filas que respetan los tipos, los valores únicos y las llaves foráneas, con vista
+                            previa antes de insertar.
+                        </p>
+                    </div>
+                    <img
+                        src="/moon-database-client-releases/imagenes/simulados.webp"
+                        width="1360"
+                        height="820"
+                        alt="Vista previa de filas de prueba generadas, con el tema Día"
+                        loading="lazy" />
+                </article>
+                <article class="panel" role="tabpanel" id="p-grupos" aria-labelledby="t-grupos">
+                    <div>
+                        <h3>Trabaja con varias cosas a la vez</h3>
+                        <p>
+                            En Windows, divide la ventana en grupos o lleva una pestaña a otro monitor. Al volver a
+                            abrir el programa, todo está donde lo dejaste.
+                        </p>
+                    </div>
+                    <img
+                        src="/moon-database-client-releases/imagenes/grupos.webp"
+                        width="1360"
+                        height="820"
+                        alt="Una hoja SQL y una tabla abiertas lado a lado"
+                        loading="lazy" />
+                </article>
+                <p class="ademas">
+                    También: dump e importación de SQL, CSV y JSON; exportación a CSV, Excel, JSON, SQL y Markdown;
+                    documento de la estructura en HTML; historial y consultas guardadas; usuarios y permisos; procesos y
+                    variables del servidor; 20 temas de interfaz y 11 para el código.
+                </p>
+            </section>
+
+            <section class="cuidado">
+                <h2>Pensado para no romper nada</h2>
+                <dl>
+                    <div>
+                        <dt>Producción pide permiso</dt>
+                        <dd>
+                            Marca una conexión o una base como de producción y Moon confirmará contigo antes de cada
+                            escritura.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Todo o nada</dt>
+                        <dd>
+                            Los cambios de una tabla se guardan en una transacción, que se deshace si algo falla o si
+                            una sentencia tocaría más de una fila.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Contraseñas a resguardo</dt>
+                        <dd>
+                            Van al Administrador de credenciales de Windows o al almacén de llaves de Android, nunca a
+                            un archivo.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Directo a tu servidor</dt>
+                        <dd>
+                            Sin cuenta, anuncios ni intermediarios. Tus datos no pasan por ningún servidor de Moon,
+                            porque no existe.
+                        </dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="android" id="android">
+                <div class="intro">
+                    <h2>Hecha para usarla con el pulgar</h2>
+                    <p>
+                        La app usa el mismo núcleo que el programa de Windows, con otra forma de manejarla: menús abajo,
+                        edición con el teclado que corresponde a cada tipo y una barra de símbolos SQL sobre el teclado.
+                    </p>
+                    <p>
+                        Puedes traer tus conexiones de Windows (sin las contraseñas) y la app avisa cuando hay una
+                        versión nueva.
+                    </p>
+                    <p class="nota">
+                        Solo están en Windows: ventanas propias y grupos de pestañas, abrir la terminal, atajos de
+                        teclado y usar tus fuentes instaladas.
+                    </p>
+                </div>
+                <div class="telefonos">
+                    <figure>
+                        <img
+                            src="/moon-database-client-releases/imagenes/android-explorador.webp"
+                            width="540"
+                            height="1200"
+                            alt="Explorador con las tablas de una base"
+                            loading="lazy" />
+                        <figcaption>Explorador</figcaption>
+                    </figure>
+                    <figure>
+                        <img
+                            src="/moon-database-client-releases/imagenes/android-hoja.webp"
+                            width="540"
+                            height="1200"
+                            alt="Hoja SQL con su resultado debajo"
+                            loading="lazy" />
+                        <figcaption>Hoja SQL</figcaption>
+                    </figure>
+                    <figure>
+                        <img
+                            src="/moon-database-client-releases/imagenes/android-diagrama.webp"
+                            width="540"
+                            height="1200"
+                            alt="Diagrama de una tabla y sus relaciones"
+                            loading="lazy" />
+                        <figcaption>Diagrama ER</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="descargar" id="descargar">
+                <h2>Descarga Moon</h2>
+                <div class="equipos">
+                    <article>
+                        <h3>Windows</h3>
+                        <p>Versión 1.6.0 para Windows 10 u 11 de 64 bits.</p>
+                        <a
+                            class="boton"
+                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/v1.6.0/MoonDatabaseClient.exe"
+                            >Descargar el .exe<small>18 MB</small></a
+                        >
+                        <ol>
+                            <li>Guarda el archivo donde quieras: no necesita instalación.</li>
+                            <li>
+                                Ábrelo. Como todavía no lleva firma digital, Windows puede mostrar un aviso: elige «Más
+                                información» y «Ejecutar de todas formas».
+                            </li>
+                            <li>Pega la dirección de tu base y conéctate.</li>
+                        </ol>
+                        <details>
+                            <summary>Huella SHA-256</summary>
+                            <code>7b6cac878104183b8141340bd07e6efb5dac831c7a6f884f30a12b1adf3bb266</code>
+                        </details>
+                    </article>
+                    <article>
+                        <h3>Android</h3>
+                        <p>Versión 1.0.0 para Android 7 o posterior.</p>
+                        <a
+                            class="boton"
+                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.0.0/MoonDatabaseClient-1.0.0.apk"
+                            >Descargar el APK<small>24 MB</small></a
+                        >
+                        <ol>
+                            <li>Abre esta página en el teléfono y descarga el APK.</li>
+                            <li>Ábrelo y permite la instalación desde tu navegador: no está en Google Play.</li>
+                            <li>Las próximas versiones se instalan desde la propia app y conservan tus datos.</li>
+                        </ol>
+                        <details>
+                            <summary>Huella SHA-256</summary>
+                            <code>4bca468a42e90ad92a0e913b696fd33bb084d0174b44b2bcd8427ccb06d9c515</code>
+                        </details>
+                    </article>
+                </div>
+                <p>
+                    Las versiones anteriores y sus novedades están en
+                    <a href="https://github.com/Max-Power-7/moon-database-client-releases/releases">GitHub</a>.
+                </p>
+            </section>
+
+            <section class="preguntas">
+                <h2>Preguntas</h2>
+                <div>
+                    <details>
+                        <summary>¿Cuánto cuesta?</summary>
+                        <p>
+                            Nada. Es gratis en los dos equipos, sin versión de pago ni anuncios. El código fuente es
+                            privado.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>¿Puede conectarse a un servidor remoto?</summary>
+                        <p>
+                            Sí, con cifrado TLS, siempre que el servidor acepte conexiones desde tu red o por VPN.
+                            Todavía no incluye túnel SSH.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>¿Dónde quedan mis conexiones y consultas?</summary>
+                        <p>
+                            En tu equipo: en Windows, en la carpeta <code>%APPDATA%\MoonDatabaseClient</code>; en
+                            Android, en la carpeta privada de la app.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>¿Cómo actualizo en Windows?</summary>
+                        <p>
+                            Descarga el .exe nuevo y reemplaza el anterior. Tus conexiones, pestañas y ajustes se
+                            conservan.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>¿Hay versión para Mac, Linux o iPhone?</summary>
+                        <p>No por ahora: solo Windows y Android.</p>
+                    </details>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <p>
+                Idea y desarrollo: <a href="https://portafolio-jean-paul.onrender.com/">Jean Paul Luna Flores</a>.
+                Creado con Claude Code · Claude Fable 5.2, Claude Opus 5.5 y 5.6.
+            </p>
+            <p>
+                Letras: Familjen Grotesk y Cascadia Code (licencia SIL OFL). MySQL, MariaDB y PostgreSQL son marcas de
+                sus dueños.
+                <a href="https://github.com/Max-Power-7/moon-database-client-releases">Repositorio de descargas</a>
+            </p>
+        </footer>
+    </body>
+</html>
