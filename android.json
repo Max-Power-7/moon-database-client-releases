@@ -1,13 +1,15 @@
 {
     "android":  {
-                    "version":  "1.0.0",
+                    "version":  "1.1.0",
                     "fecha":  "2026-12-22",
                     "novedades":  [
-                                      "Primera versión para Android, con las funciones del programa de Windows."
+                                      "Bloqueo de la app con huella o PIN: al abrir y al volver después de un rato.",
+                                      "Con el bloqueo activado, las contraseñas guardadas quedan cifradas con tu PIN y la app no se ve en recientes.",
+                                      "Se activa, se cambia y se desactiva en Ajustes, en «Seguridad»."
                                   ],
-                    "archivo":  "MoonDatabaseClient-1.0.0.apk",
-                    "url":  "https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.0.0/MoonDatabaseClient-1.0.0.apk",
-                    "bytes":  24642608,
-                    "sha256":  "4bca468a42e90ad92a0e913b696fd33bb084d0174b44b2bcd8427ccb06d9c515"
+                    "archivo":  "MoonDatabaseClient-1.1.0.apk",
+                    "url":  "https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.1.0/MoonDatabaseClient-1.1.0.apk",
+                    "bytes":  24810736,
+                    "sha256":  "70deb38ca714606df60d72899b261f8bd0b5fc8d2bdb6e283ccbcdc251088e4e"
                 }
 }

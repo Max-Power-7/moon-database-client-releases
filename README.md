@@ -11,9 +11,11 @@ Nace para reemplazar la extensión de VSCode «Database Client» y poder trabaja
 ## Descargar
 
 - **Windows** (10 u 11 de 64 bits): entra a [**Releases**](../../releases/latest), descarga `MoonDatabaseClient.exe` y ejecútalo; no necesita instalación.
-- **Android** (7.0 o posterior): descarga [`MoonDatabaseClient-1.0.0.apk`](../../releases/download/android-v1.0.0/MoonDatabaseClient-1.0.0.apk) en el teléfono, ábrelo y permite la instalación. Las versiones siguientes se avisan dentro de la app.
+- **Android** (7.0 o posterior): descarga [`MoonDatabaseClient-1.1.0.apk`](../../releases/download/android-v1.1.0/MoonDatabaseClient-1.1.0.apk) en el teléfono, ábrelo y permite la instalación. Las versiones siguientes se avisan dentro de la app.
 
 En Windows, tus datos (conexiones, historial, consultas guardadas y ajustes) quedan en `%APPDATA%\MoonDatabaseClient\`. Las contraseñas van al Administrador de credenciales de Windows, nunca a un archivo. En Android todo queda en la carpeta privada de la app, y las contraseñas, cifradas con el almacén de llaves del teléfono.
+
+En los dos puedes activar un **bloqueo con PIN** (en Android, también con huella): pide el PIN al abrir, vuelve a pedirlo después de un rato y deja las contraseñas cifradas con él. El PIN no se puede recuperar: si lo olvidas, se restablece borrando lo que Moon guarda en ese equipo, sin tocar tus bases de datos. El historial, las consultas y los datos de conexión que no son la contraseña no se cifran.
 
 ## Capturas
 
@@ -39,6 +41,7 @@ El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con 
 ## Qué hace en Windows
 
 - **Conexiones** agrupadas, con prueba antes de guardar y URL pegada (`mysql://…`, `postgres://…`). Una conexión o base marcada como **producción** pide confirmación antes de modificar datos o estructura.
+- **Bloqueo con PIN** al abrir, con **Ctrl + Shift + L** y tras un rato sin uso, sin cortar consultas ni perder hojas; cifra las contraseñas guardadas y hace esperar tras varios intentos fallidos.
 - **Árbol** cuyo botón SELECT abre la tabla ya consultada, que se maneja también con el teclado (flechas, Enter, Inicio y Fin), con bases, esquemas, tablas, vistas, procedimientos, funciones y triggers, hasta columnas, índices y triggers de cada tabla. Cada carpeta tiene un **«+»** que abre el diseñador de tablas o una plantilla lista para crear una vista, un procedimiento, una función o un trigger; la conexión ofrece **Nueva base de datos**.
 - **Seguridad**: los usuarios de cada conexión (`usuario@host` en MySQL y MariaDB, roles en PostgreSQL), con sus permisos a un clic y una plantilla para crear uno nuevo.
 - **Abrir terminal**: una consola con `mysql` o `psql` ya conectado a la base, sin poner la contraseña en la línea de órdenes.
@@ -80,6 +83,7 @@ El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con 
 | Ctrl + 1 … 9 | Ir a la pestaña en esa posición |
 | F6 / Shift + F6 | Pasar a la región siguiente o anterior |
 | Tab / Shift + Tab | Recorrer los botones y campos |
+| Ctrl + Shift + L | Bloquear Moon (con un PIN creado) |
 | F1 | Todos los atajos |
 | Ctrl + S | Guardar los cambios de la tabla, del resultado o de la hoja |
 | F2 o doble clic | Editar una celda |
