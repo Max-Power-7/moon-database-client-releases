@@ -123,13 +123,13 @@
                     <div class="botones">
                         <a
                             class="boton"
-                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/v1.6.0/MoonDatabaseClient.exe"
-                            >Descargar para Windows<small>1.6.0 · 18 MB · un solo .exe</small></a
+                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/v1.7.0/MoonDatabaseClient.exe"
+                            >Descargar para Windows<small>1.7.0 · 18 MB · un solo .exe</small></a
                         >
                         <a
                             class="boton segundo"
-                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.0.0/MoonDatabaseClient-1.0.0.apk"
-                            >Descargar para Android<small>1.0.0 · 24 MB · Android 7 o posterior</small></a
+                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.1.0/MoonDatabaseClient-1.1.0.apk"
+                            >Descargar para Android<small>1.1.0 · 24 MB · Android 7 o posterior</small></a
                         >
                     </div>
                 </div>
@@ -399,10 +399,10 @@
                         </dd>
                     </div>
                     <div>
-                        <dt>Contraseñas a resguardo</dt>
+                        <dt>Bajo llave</dt>
                         <dd>
-                            Van al Administrador de credenciales de Windows o al almacén de llaves de Android, nunca a
-                            un archivo.
+                            Un PIN, o tu huella en Android, bloquea Moon y cifra las contraseñas. Sin PIN, van al
+                            almacén seguro del sistema, nunca a un archivo.
                         </dd>
                     </div>
                     <div>
@@ -467,10 +467,10 @@
                 <div class="equipos">
                     <article>
                         <h3>Windows</h3>
-                        <p>Versión 1.6.0 para Windows 10 u 11 de 64 bits.</p>
+                        <p>Versión 1.7.0 para Windows 10 u 11 de 64 bits.</p>
                         <a
                             class="boton"
-                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/v1.6.0/MoonDatabaseClient.exe"
+                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/v1.7.0/MoonDatabaseClient.exe"
                             >Descargar el .exe<small>18 MB</small></a
                         >
                         <ol>
@@ -483,15 +483,15 @@
                         </ol>
                         <details>
                             <summary>Huella SHA-256</summary>
-                            <code>7b6cac878104183b8141340bd07e6efb5dac831c7a6f884f30a12b1adf3bb266</code>
+                            <code>e83bbf73ee74c94c4ace09d266fe0e2cdedeb63aacf336d761aaf8173c2de2b1</code>
                         </details>
                     </article>
                     <article>
                         <h3>Android</h3>
-                        <p>Versión 1.0.0 para Android 7 o posterior.</p>
+                        <p>Versión 1.1.0 para Android 7 o posterior.</p>
                         <a
                             class="boton"
-                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.0.0/MoonDatabaseClient-1.0.0.apk"
+                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.1.0/MoonDatabaseClient-1.1.0.apk"
                             >Descargar el APK<small>24 MB</small></a
                         >
                         <ol>
@@ -501,7 +501,7 @@
                         </ol>
                         <details>
                             <summary>Huella SHA-256</summary>
-                            <code>4bca468a42e90ad92a0e913b696fd33bb084d0174b44b2bcd8427ccb06d9c515</code>
+                            <code>70deb38ca714606df60d72899b261f8bd0b5fc8d2bdb6e283ccbcdc251088e4e</code>
                         </details>
                     </article>
                 </div>
@@ -533,6 +533,14 @@
                         <p>
                             En tu equipo: en Windows, en la carpeta <code>%APPDATA%\MoonDatabaseClient</code>; en
                             Android, en la carpeta privada de la app.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>¿Qué protege el PIN y qué pasa si lo olvido?</summary>
+                        <p>
+                            Impide abrir Moon y leer las contraseñas guardadas. El historial, las consultas y los datos
+                            del servidor no se cifran. El PIN no se puede recuperar: para volver a entrar se borra lo
+                            que Moon guarda en ese equipo, sin tocar tus bases de datos.
                         </p>
                     </details>
                     <details>
