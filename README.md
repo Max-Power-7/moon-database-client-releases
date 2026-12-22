@@ -28,14 +28,15 @@ Diagrama ER de una base de 41 tablas y 75 llaves foráneas, con las relaciones e
 ## Qué hace
 
 - **Conexiones** agrupadas, con prueba antes de guardar y URL pegada (`mysql://…`, `postgres://…`). Una conexión o base marcada como **producción** pide confirmación antes de modificar datos o estructura.
-- **Árbol** que se maneja también con el teclado (flechas, Enter, Inicio y Fin), con bases, esquemas, tablas, vistas, procedimientos, funciones y triggers, hasta columnas, índices y triggers de cada tabla.
+- **Árbol** cuyo botón SELECT abre la tabla ya consultada, que se maneja también con el teclado (flechas, Enter, Inicio y Fin), con bases, esquemas, tablas, vistas, procedimientos, funciones y triggers, hasta columnas, índices y triggers de cada tabla.
 - **Hojas SQL** con colores, **autocompletado** de tablas y columnas (también de otras bases y tras un alias), **Ctrl + }** o **Ctrl + /** para comentar líneas, ejecución de la selección, la sentencia del cursor o toda la hoja, y consultas guardadas.
-- **Editor al estilo VSCode**: números de línea, cursor animado, **formateo** con **Shift + Alt + F**, **errores de sintaxis subrayados** mientras escribes, copiar y mover líneas, RePág y AvPág, pares que se cierran solos y letra con **Ctrl + + / −**. Puede copiar la letra, el cursor y la sangría de tu VSCode.
+- **Editor al estilo VSCode**: números de línea, cursor animado, **formateo** con **Shift + Alt + F**, **errores de sintaxis subrayados** mientras escribes, copiar y mover líneas, RePág y AvPág, pares que se cierran solos, botones **«Ejecutar | Seleccionar»** sobre cada sentencia y atajos como **Ctrl + C** de la línea entera, **Ctrl + D** y **Ctrl + ] / [**. Puede copiar la letra, el cursor y la sangría de tu VSCode.
 - **Resultados como tablas**: cada resultado de un `SELECT` se ve como una tabla, con páginas, orden y filtros por columna resueltos en el servidor; si lee de una sola tabla con llave primaria, lo editas ahí mismo y **Ctrl + S** guarda.
+- **Grupos de pestañas**: arrastra una pestaña al borde de otra para dividir el área lado a lado o una encima de otra, como en VSCode; cada grupo con su tira y un divisor que se arrastra.
 - **Pestañas y ventanas**: reordénalas arrastrándolas o suéltalas fuera para abrirlas en una ventana propia (por ejemplo, en otro monitor); al cerrarla vuelven a la principal.
 - **Archivos .sql**: ábrelos con **Ctrl + O** o arrástralos a la ventana; se guardan con sus saltos de línea originales.
 - **Sesión**: al cerrar y volver a abrir vuelven tus pestañas (también las hojas sin guardar), el árbol desplegado y la ventana como estaba.
-- **Tablas editables**: consulta editable en varias líneas, paginación numerada, detalle de cada fila, «ver fila relacionada» en las llaves foráneas, formulario para insertar, **casillas para marcar filas** y borrarlas juntas, filtros y orden por columna. **Ctrl + S** guarda todo en una transacción: si algo falla, no se guarda nada.
+- **Tablas editables**: consulta editable en varias líneas, paginación numerada, detalle de cada fila, «ver fila relacionada» en las llaves foráneas, formulario para insertar, **casillas para marcar filas** y borrarlas juntas, orden por columna, una **lupa para elegir las columnas** que se ven y un **filtro por valores** con casillas en cada columna, que filtra la página o agrega la condición a la consulta. **Ctrl + S** guarda todo en una transacción: si algo falla, no se guarda nada.
 - **Secciones de una tabla**: Propiedades, Datos, ER, Datos de prueba, JSON e Historial.
 - **Diseñador de tablas**: DDL, columnas, llaves foráneas, índices, triggers y checks, con el `ALTER` o el `CREATE TABLE` a la vista antes de aplicarlo.
 - **Diagrama ER** de una base o de una tabla, legible aunque la base sea grande: tablas ordenadas para que las líneas se crucen poco, tablas sueltas aparte y relaciones **en tubería** (un tronco por tabla referenciada) o en curvas. Con «Copiar como Mermaid».
@@ -55,6 +56,9 @@ Diagrama ER de una base de 41 tablas y 75 llaves foráneas, con las relaciones e
 | Ctrl + } o Ctrl + / | Comentar o descomentar líneas |
 | Shift + Alt + F | Formatear el SQL |
 | Shift + Alt + ↑ / ↓ · Alt + ↑ / ↓ | Copiar la línea · moverla |
+| Ctrl + C / Ctrl + X sin selección | Copiar o cortar la línea entera |
+| Ctrl + D | Elegir la palabra y su siguiente aparición |
+| RePág / AvPág en las sugerencias | Saltar una página de la lista |
 | Ctrl + + / − / 0 o Ctrl + rueda | Zoom de toda la ventana, código incluido |
 | Ctrl + O | Abrir un archivo .sql |
 | Ctrl + , | Ajustes |
