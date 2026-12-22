@@ -1,6 +1,6 @@
 # Moon Database Client
 
-Cliente de bases de datos **nativo para Windows**, hecho en Rust. Trabaja con **MySQL, MariaDB y PostgreSQL**, locales o remotos (con TLS), sin instalar nada: un solo `.exe`.
+Cliente de bases de datos **nativo para Windows**, hecho en Rust, con **app para Android**. Trabaja con **MySQL, MariaDB y PostgreSQL**, locales o remotos (con TLS), sin instalar nada: un solo `.exe`.
 
 Nace para reemplazar la extensión de VSCode «Database Client» y poder trabajar desde cualquier editor sin abrir VSCode: conexiones guardadas, árbol de objetos, hojas SQL con autocompletado de tus tablas y columnas, y tablas editables que se guardan con **Ctrl + S**.
 
@@ -8,9 +8,10 @@ Nace para reemplazar la extensión de VSCode «Database Client» y poder trabaja
 
 ## Descargar
 
-Entra a [**Releases**](../../releases/latest), descarga `MoonDatabaseClient.exe` y ejecútalo; no necesita instalación. Windows 10 u 11 de 64 bits.
+- **Windows** (10 u 11 de 64 bits): entra a [**Releases**](../../releases/latest), descarga `MoonDatabaseClient.exe` y ejecútalo; no necesita instalación.
+- **Android** (7.0 o posterior): descarga [`MoonDatabaseClient-1.0.0.apk`](../../releases/download/android-v1.0.0/MoonDatabaseClient-1.0.0.apk) en el teléfono, ábrelo y permite la instalación. Las versiones siguientes se avisan dentro de la app.
 
-Tus datos (conexiones, historial, consultas guardadas y ajustes) quedan en `%APPDATA%\MoonDatabaseClient\`. Las contraseñas van al Administrador de credenciales de Windows, nunca a un archivo.
+En Windows, tus datos (conexiones, historial, consultas guardadas y ajustes) quedan en `%APPDATA%\MoonDatabaseClient\`. Las contraseñas van al Administrador de credenciales de Windows, nunca a un archivo. En Android todo queda en la carpeta privada de la app, y las contraseñas, cifradas con el almacén de llaves del teléfono.
 
 ## Capturas
 
@@ -25,7 +26,15 @@ Diagrama ER de una base de 41 tablas y 75 llaves foráneas, con las relaciones e
 | ![DDL coloreado en el diseñador de tablas](capturas/ddl-coloreado.png) | ![Vista previa de datos de prueba con el tema Día](capturas/datos-de-prueba.png) |
 | Diseñador con el DDL coloreado | Datos de prueba con el tema Día |
 
-## Qué hace
+## En Android
+
+| | | | |
+| --- | --- | --- | --- |
+| ![Explorador de una base con sus tablas](capturas/android-explorador.png) | ![Tabla editable con sus filas](capturas/android-tabla.png) | ![Hoja SQL con su resultado](capturas/android-hoja.png) | ![Diagrama ER de una tabla](capturas/android-diagrama.png) |
+
+El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con TLS y marca de producción, explorador, hojas SQL con sugerencias y barra de símbolos sobre el teclado, tablas y resultados editables, diseñador de tablas, diagrama ER, datos de prueba, dump, importar, exportar, documento de la base y gestor del servidor. Se conecta directo a tu servidor, sin cuenta ni intermediarios, y puede importar las conexiones de Windows (sin contraseñas). No incluye lo que depende de una PC: ventanas propias, terminal y atajos de teclado.
+
+## Qué hace en Windows
 
 - **Conexiones** agrupadas, con prueba antes de guardar y URL pegada (`mysql://…`, `postgres://…`). Una conexión o base marcada como **producción** pide confirmación antes de modificar datos o estructura.
 - **Árbol** cuyo botón SELECT abre la tabla ya consultada, que se maneja también con el teclado (flechas, Enter, Inicio y Fin), con bases, esquemas, tablas, vistas, procedimientos, funciones y triggers, hasta columnas, índices y triggers de cada tabla. Cada carpeta tiene un **«+»** que abre el diseñador de tablas o una plantilla lista para crear una vista, un procedimiento, una función o un trigger; la conexión ofrece **Nueva base de datos**.
@@ -77,4 +86,4 @@ Diagrama ER de una base de 41 tablas y 75 llaves foráneas, con las relaciones e
 ## Créditos
 
 Idea y desarrollo: **Jean Paul Luna Flores**.
-Con Claude Code · Claude Fable 5.2 y Claude Opus 5.5 (Anthropic).
+Con Claude Code · Claude Fable 5.2, Claude Opus 5.5 y Claude Opus 5.6 (Anthropic).

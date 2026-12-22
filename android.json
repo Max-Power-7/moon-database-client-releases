@@ -1,0 +1,13 @@
+{
+    "android":  {
+                    "version":  "1.0.0",
+                    "fecha":  "2026-12-22",
+                    "novedades":  [
+                                      "Primera versión para Android, con las funciones del programa de Windows."
+                                  ],
+                    "archivo":  "MoonDatabaseClient-1.0.0.apk",
+                    "url":  "https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.0.0/MoonDatabaseClient-1.0.0.apk",
+                    "bytes":  24642608,
+                    "sha256":  "4bca468a42e90ad92a0e913b696fd33bb084d0174b44b2bcd8427ccb06d9c515"
+                }
+}
