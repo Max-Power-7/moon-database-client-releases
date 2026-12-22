@@ -28,7 +28,10 @@ Diagrama ER de una base de 41 tablas y 75 llaves foráneas, con las relaciones e
 ## Qué hace
 
 - **Conexiones** agrupadas, con prueba antes de guardar y URL pegada (`mysql://…`, `postgres://…`). Una conexión o base marcada como **producción** pide confirmación antes de modificar datos o estructura.
-- **Árbol** cuyo botón SELECT abre la tabla ya consultada, que se maneja también con el teclado (flechas, Enter, Inicio y Fin), con bases, esquemas, tablas, vistas, procedimientos, funciones y triggers, hasta columnas, índices y triggers de cada tabla.
+- **Árbol** cuyo botón SELECT abre la tabla ya consultada, que se maneja también con el teclado (flechas, Enter, Inicio y Fin), con bases, esquemas, tablas, vistas, procedimientos, funciones y triggers, hasta columnas, índices y triggers de cada tabla. Cada carpeta tiene un **«+»** que abre el diseñador de tablas o una plantilla lista para crear una vista, un procedimiento, una función o un trigger; la conexión ofrece **Nueva base de datos**.
+- **Seguridad**: los usuarios de cada conexión (`usuario@host` en MySQL y MariaDB, roles en PostgreSQL), con sus permisos a un clic y una plantilla para crear uno nuevo.
+- **Abrir terminal**: una consola con `mysql` o `psql` ya conectado a la base, sin poner la contraseña en la línea de órdenes.
+- **Sin ratón**: Tab recorre los botones en orden con un borde de foco, **F6** salta entre el árbol, las pestañas, el contenido, los resultados y la barra de estado, y **Ctrl + 1…9** va a la pestaña en esa posición.
 - **Hojas SQL** con colores, **autocompletado** de tablas y columnas (también de otras bases y tras un alias), **Ctrl + }** o **Ctrl + /** para comentar líneas, ejecución de la selección, la sentencia del cursor o toda la hoja, y consultas guardadas.
 - **Editor al estilo VSCode**: números de línea, cursor animado, **formateo** con **Shift + Alt + F**, **errores de sintaxis subrayados** mientras escribes, copiar y mover líneas, RePág y AvPág, pares que se cierran solos, botones **«Ejecutar | Seleccionar»** sobre cada sentencia y atajos como **Ctrl + C** de la línea entera, **Ctrl + D** y **Ctrl + ] / [**. Puede copiar la letra, el cursor y la sangría de tu VSCode, y usar **tus fuentes instaladas** (por ejemplo, Cascadia Code, con sus ligaduras) en el código y en la interfaz.
 - **Resultados como tablas**: cada resultado de un `SELECT` se ve como una tabla, con páginas, orden y filtros por columna resueltos en el servidor; si lee de una sola tabla con llave primaria, lo editas ahí mismo y **Ctrl + S** guarda. El panel de resultados se cierra con su ✕ o se arrastra por su asa a otro grupo, a un borde o a una ventana propia.
@@ -63,6 +66,9 @@ Diagrama ER de una base de 41 tablas y 75 llaves foráneas, con las relaciones e
 | Ctrl + O | Abrir un archivo .sql |
 | Ctrl + , | Ajustes |
 | Alt + B | Mostrar u ocultar el panel |
+| Ctrl + 1 … 9 | Ir a la pestaña en esa posición |
+| F6 / Shift + F6 | Pasar a la región siguiente o anterior |
+| Tab / Shift + Tab | Recorrer los botones y campos |
 | F1 | Todos los atajos |
 | Ctrl + S | Guardar los cambios de la tabla, del resultado o de la hoja |
 | F2 o doble clic | Editar una celda |
