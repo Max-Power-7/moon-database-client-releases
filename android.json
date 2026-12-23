@@ -1,16 +1,16 @@
 {
     "android":  {
-                    "version":  "1.2.0",
+                    "version":  "1.3.0",
                     "fecha":  "2026-12-23",
                     "novedades":  [
-                                      "Resultados: elige varias celdas o todas y cópialas, elige una parte del texto de una celda y ve resaltado lo que buscas.",
-                                      "Cada sentencia que ejecutas queda marcada: ✓ si salió bien, ✕ si falló y – si no llegó a ejecutarse.",
-                                      "SQL más fácil de leer: comentarios destacados, paréntesis de colores y sangría de colores.",
-                                      "Carpetas para ordenar tus conexiones, y carpetas del teléfono para abrir sus scripts .sql uno a uno."
+                                      "Líneas de color que unen cada paréntesis con su pareja, y vista previa de los archivos .md.",
+                                      "Buscar y reemplazar en la hoja, y buscar por nombre o por contenido en todo lo abierto y en tus carpetas.",
+                                      "Ejecuta paso a paso o desde el cursor hasta el final, y salta a la sentencia que falló.",
+                                      "Fija pestañas, reabre la última que cerraste y abre la tabla que nombra el SQL."
                                   ],
-                    "archivo":  "MoonDatabaseClient-1.2.0.apk",
-                    "url":  "https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.2.0/MoonDatabaseClient-1.2.0.apk",
-                    "bytes":  24911728,
-                    "sha256":  "da15349c29643f7faaa7fd981f73b9bf0cfcfa499c594bb70d23c5bd8cdc4f32"
+                    "archivo":  "MoonDatabaseClient-1.3.0.apk",
+                    "url":  "https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.3.0/MoonDatabaseClient-1.3.0.apk",
+                    "bytes":  25394636,
+                    "sha256":  "eb067566a94d6ee59578ed3289da9056d85990b31db8df88a18b2bf31c5924c1"
                 }
 }

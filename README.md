@@ -11,7 +11,7 @@ Nace para reemplazar la extensión de VSCode «Database Client» y poder trabaja
 ## Descargar
 
 - **Windows** (10 u 11 de 64 bits): entra a [**Releases**](../../releases/latest), descarga `MoonDatabaseClient.exe` y ejecútalo; no necesita instalación.
-- **Android** (7.0 o posterior): descarga [`MoonDatabaseClient-1.2.0.apk`](../../releases/download/android-v1.2.0/MoonDatabaseClient-1.2.0.apk) en el teléfono, ábrelo y permite la instalación. Las versiones siguientes se avisan dentro de la app.
+- **Android** (7.0 o posterior): descarga [`MoonDatabaseClient-1.3.0.apk`](../../releases/download/android-v1.3.0/MoonDatabaseClient-1.3.0.apk) en el teléfono, ábrelo y permite la instalación. Las versiones siguientes se avisan dentro de la app.
 
 En Windows, tus datos (conexiones, historial, consultas guardadas y ajustes) quedan en `%APPDATA%\MoonDatabaseClient\`. Las contraseñas van al Administrador de credenciales de Windows, nunca a un archivo. En Android todo queda en la carpeta privada de la app, y las contraseñas, cifradas con el almacén de llaves del teléfono.
 
@@ -40,7 +40,7 @@ Diagrama ER de una base de 41 tablas y 75 llaves foráneas, con las relaciones e
 | --- | --- | --- | --- |
 | ![Explorador de una base con sus tablas](capturas/android-explorador.png) | ![Tabla editable con sus filas](capturas/android-tabla.png) | ![Hoja SQL con su resultado](capturas/android-hoja.png) | ![Diagrama ER de una tabla](capturas/android-diagrama.png) |
 
-El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con TLS y marca de producción, explorador, hojas SQL con sugerencias, barra de símbolos sobre el teclado y ✓ o ✕ en cada sentencia ejecutada, carpetas de scripts, tablas y resultados editables, diseñador de tablas, diagrama ER, datos de prueba, dump, importar, exportar, documento de la base y gestor del servidor. Se conecta directo a tu servidor, sin cuenta ni intermediarios, y puede importar las conexiones de Windows (sin contraseñas). No incluye lo que depende de una PC: ventanas propias, terminal y atajos de teclado.
+El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con TLS y marca de producción, explorador, hojas SQL con sugerencias, barra de símbolos sobre el teclado y ✓ o ✕ en cada sentencia ejecutada, líneas de color entre paréntesis, buscar y reemplazar, ejecución paso a paso, carpetas de scripts con búsqueda en todos los archivos y vista previa de los `.md`, pestañas fijas, tablas y resultados editables, diseñador de tablas, diagrama ER, datos de prueba, dump, importar, exportar, documento de la base y gestor del servidor. Se conecta directo a tu servidor, sin cuenta ni intermediarios, y puede importar las conexiones de Windows (sin contraseñas). No incluye lo que depende de una PC: ventanas propias, varios cursores, plegar bloques, terminal y atajos de teclado.
 
 ## Qué hace en Windows
 
