@@ -56,9 +56,14 @@ El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con 
 - **Grupos de pestañas**: arrastra una pestaña al borde de otra para dividir el área lado a lado o una encima de otra, como en VSCode; cada grupo con su tira y un divisor que se arrastra. La división vuelve al reabrir el programa.
 - **Pestañas y ventanas**: reordénalas arrastrándolas o suéltalas fuera para abrirlas en una ventana propia (por ejemplo, en otro monitor); al cerrarla vuelven a la principal.
 - **Buscar y reemplazar** en el editor con **Ctrl + F** y **Ctrl + H**: mayúsculas, palabra completa, expresiones regulares y solo en lo elegido.
-- **Moverse sin ratón entre lo abierto**: **Ctrl + P** busca entre las pestañas, **Ctrl + Shift + T** reabre la última cerrada y, en los resultados, **Ctrl + Tab**, **Ctrl + 1…9** y **Ctrl + RePág / AvPág** pasan de uno a otro.
+- **Buscar en todo** con **Ctrl + Shift + F**: las hojas abiertas y los archivos de tus carpetas.
+- **Varios cursores** (Alt + clic, Ctrl + Alt + ↑ / ↓, Ctrl + D), plegar bloques, editor dividido, comentario de bloque y selección que se amplía.
+- **Recorrer un script**: **F9** ejecuta y pasa a la siguiente, **Alt + Enter** va de la sentencia a su resultado, **Alt + F8** a la que falló y **F12** abre la tabla bajo el cursor.
+- **Paleta** con todas las acciones (**Ctrl + Shift + P**), lista de sentencias, volver al lugar anterior y pestañas fijadas.
+- **Vista previa de archivos `.md`**: tablas, tareas, imágenes y el SQL en colores.
+- **Moverse sin ratón entre lo abierto**: **Ctrl + P** busca entre las pestañas y los archivos de tus carpetas, **Ctrl + Shift + T** reabre la última cerrada y, en los resultados, **Ctrl + Tab**, **Ctrl + 1…9** y **Ctrl + RePág / AvPág** pasan de uno a otro.
 - **✓ y ✕ en cada sentencia**: al ejecutar, cada una queda en verde con su tiempo o en rojo con su error. Se detiene en la primera que falla.
-- **SQL fácil de leer**: comentarios destacados (`!`, `?`, `TODO`, `*`, `//`), paréntesis de colores por nivel y sangría de colores. Cada uno se puede apagar.
+- **SQL fácil de leer**: comentarios destacados (`!`, `?`, `TODO`, `*`, `//`), paréntesis de colores por nivel, líneas que unen cada par y sangría de colores. Cada uno se puede apagar.
 - **Elegir, copiar y buscar en los resultados**: parte del texto de una celda, una celda, varias o todas (**Ctrl + A**), también en el detalle de una fila; **Ctrl + F** busca sin distinguir mayúsculas ni tildes.
 - **Carpetas de scripts**: abre una carpeta de la PC en el árbol y recorre sus `.sql`; los demás archivos de texto se ven en solo lectura.
 - **Archivos .sql**: ábrelos con **Ctrl + O** o arrástralos a la ventana; se guardan con sus saltos de línea originales.
@@ -84,7 +89,17 @@ El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con 
 | Shift + Alt + F | Formatear el SQL |
 | Shift + Alt + ↑ / ↓ · Alt + ↑ / ↓ | Copiar la línea · moverla |
 | Ctrl + C / Ctrl + X sin selección | Copiar o cortar la línea entera |
-| Ctrl + D | Elegir la palabra y su siguiente aparición |
+| Ctrl + D · Ctrl + F2 | Sumar la siguiente aparición · todas |
+| Alt + clic · Ctrl + Alt + ↑ / ↓ | Sumar otro cursor |
+| Ctrl + Shift + P · Ctrl + P | Paleta de acciones · ir a una pestaña o un archivo |
+| Ctrl + Shift + F | Buscar en todo |
+| Ctrl + G · Ctrl + Shift + G | Ir a una línea · lista de sentencias |
+| Alt + ← / → | Volver al lugar anterior o avanzar |
+| F9 · Shift + F9 | Ejecutar y avanzar · hasta el final |
+| Alt + Enter · Alt + F8 | Sentencia y resultado · la que falló |
+| F12 o Ctrl + clic | Abrir la tabla bajo el cursor |
+| Ctrl + J | Mostrar u ocultar los resultados |
+| Ctrl + Shift + V | Vista previa de un `.md` |
 | RePág / AvPág en las sugerencias | Saltar una página de la lista |
 | Ctrl + + / − / 0 o Ctrl + rueda | Zoom de toda la ventana, código incluido |
 | Ctrl + O | Abrir un archivo .sql |
@@ -92,7 +107,7 @@ El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con 
 | Ctrl + C · Ctrl + Shift + C en los resultados | Copiar lo elegido · con los títulos |
 | Ctrl + A · Ctrl + F en los resultados | Elegir todo · buscar |
 | Ctrl + , | Ajustes |
-| Alt + B | Mostrar u ocultar el panel |
+| Ctrl + B o Alt + B | Mostrar u ocultar el panel |
 | Ctrl + 1 … 9 | Ir a la pestaña en esa posición |
 | F6 / Shift + F6 | Pasar a la región siguiente o anterior |
 | Tab / Shift + Tab | Recorrer los botones y campos |
