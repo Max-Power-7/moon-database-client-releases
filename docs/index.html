@@ -124,13 +124,13 @@
                     <div class="botones">
                         <a
                             class="boton"
-                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/v1.7.0/MoonDatabaseClient.exe"
-                            >Descargar para Windows<small>1.7.0 · 18 MB · un solo .exe</small></a
+                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/v1.8.0/MoonDatabaseClient.exe"
+                            >Descargar para Windows<small>1.8.0 · 18 MB · un solo .exe</small></a
                         >
                         <a
                             class="boton segundo"
-                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.1.0/MoonDatabaseClient-1.1.0.apk"
-                            >Descargar para Android<small>1.1.0 · 24 MB · Android 7 o posterior</small></a
+                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.2.0/MoonDatabaseClient-1.2.0.apk"
+                            >Descargar para Android<small>1.2.0 · 24 MB · Android 7 o posterior</small></a
                         >
                     </div>
                 </div>
@@ -263,6 +263,8 @@
                 <div class="fichas" role="tablist" aria-label="Funciones">
                     <button type="button" role="tab" id="t-hojas" aria-controls="p-hojas" aria-selected="true">
                         Hojas SQL</button
+                    ><button type="button" role="tab" id="t-scripts" aria-controls="p-scripts" aria-selected="false">
+                        Scripts</button
                     ><button type="button" role="tab" id="t-tablas" aria-controls="p-tablas" aria-selected="false">
                         Tablas</button
                     ><button type="button" role="tab" id="t-diagrama" aria-controls="p-diagrama" aria-selected="false">
@@ -300,12 +302,27 @@
                         alt="Hoja SQL con la lista de sugerencias de columnas abierta"
                         loading="lazy" />
                 </article>
+                <article class="panel" role="tabpanel" id="p-scripts" aria-labelledby="t-scripts">
+                    <div>
+                        <h3>Ejecuta paso a paso y mira qué pasó</h3>
+                        <p>
+                            Abre una carpeta entera de scripts. Cada sentencia queda con ✓ o ✕, y si una falla, las
+                            siguientes no se ejecutan. Los comentarios, los paréntesis y la sangría llevan colores.
+                        </p>
+                    </div>
+                    <img
+                        src="/moon-database-client-releases/imagenes/marcas.webp"
+                        width="1360"
+                        height="820"
+                        alt="Script con dos sentencias aprobadas, una con error y una sin ejecutar"
+                        loading="lazy" />
+                </article>
                 <article class="panel" role="tabpanel" id="p-tablas" aria-labelledby="t-tablas">
                     <div>
                         <h3>Edita las filas y guarda todo junto</h3>
                         <p>
-                            Cambia celdas, agrega filas, ordena y filtra por columna. Al guardar, los cambios van en una
-                            sola transacción: si uno falla, no se aplica ninguno.
+                            Cambia celdas, agrega filas, ordena, filtra, busca y copia lo que elijas. Al guardar, los
+                            cambios van en una sola transacción: si uno falla, no se aplica ninguno.
                         </p>
                     </div>
                     <img
@@ -468,10 +485,10 @@
                 <div class="equipos">
                     <article>
                         <h3>Windows</h3>
-                        <p>Versión 1.7.0 para Windows 10 u 11 de 64 bits.</p>
+                        <p>Versión 1.8.0 para Windows 10 u 11 de 64 bits.</p>
                         <a
                             class="boton"
-                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/v1.7.0/MoonDatabaseClient.exe"
+                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/v1.8.0/MoonDatabaseClient.exe"
                             >Descargar el .exe<small>18 MB</small></a
                         >
                         <ol>
@@ -484,15 +501,15 @@
                         </ol>
                         <details>
                             <summary>Huella SHA-256</summary>
-                            <code>e83bbf73ee74c94c4ace09d266fe0e2cdedeb63aacf336d761aaf8173c2de2b1</code>
+                            <code>dbdbe1b4bf0fb05b15949a7a52df0a0c1c709c0006ac7e3426b3778cb4f5ed99</code>
                         </details>
                     </article>
                     <article>
                         <h3>Android</h3>
-                        <p>Versión 1.1.0 para Android 7 o posterior.</p>
+                        <p>Versión 1.2.0 para Android 7 o posterior.</p>
                         <a
                             class="boton"
-                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.1.0/MoonDatabaseClient-1.1.0.apk"
+                            href="https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.2.0/MoonDatabaseClient-1.2.0.apk"
                             >Descargar el APK<small>24 MB</small></a
                         >
                         <ol>
@@ -502,7 +519,7 @@
                         </ol>
                         <details>
                             <summary>Huella SHA-256</summary>
-                            <code>70deb38ca714606df60d72899b261f8bd0b5fc8d2bdb6e283ccbcdc251088e4e</code>
+                            <code>da15349c29643f7faaa7fd981f73b9bf0cfcfa499c594bb70d23c5bd8cdc4f32</code>
                         </details>
                     </article>
                 </div>
