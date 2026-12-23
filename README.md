@@ -55,6 +55,8 @@ El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con 
 - **Resultados como tablas**: cada resultado de un `SELECT` se ve como una tabla, con páginas, orden y filtros por columna resueltos en el servidor; si lee de una sola tabla con llave primaria, lo editas ahí mismo y **Ctrl + S** guarda. El panel de resultados se cierra con su ✕ o se arrastra por su asa a otro grupo, a un borde o a una ventana propia.
 - **Grupos de pestañas**: arrastra una pestaña al borde de otra para dividir el área lado a lado o una encima de otra, como en VSCode; cada grupo con su tira y un divisor que se arrastra. La división vuelve al reabrir el programa.
 - **Pestañas y ventanas**: reordénalas arrastrándolas o suéltalas fuera para abrirlas en una ventana propia (por ejemplo, en otro monitor); al cerrarla vuelven a la principal.
+- **Buscar y reemplazar** en el editor con **Ctrl + F** y **Ctrl + H**: mayúsculas, palabra completa, expresiones regulares y solo en lo elegido.
+- **Moverse sin ratón entre lo abierto**: **Ctrl + P** busca entre las pestañas, **Ctrl + Shift + T** reabre la última cerrada y, en los resultados, **Ctrl + Tab**, **Ctrl + 1…9** y **Ctrl + RePág / AvPág** pasan de uno a otro.
 - **✓ y ✕ en cada sentencia**: al ejecutar, cada una queda en verde con su tiempo o en rojo con su error. Se detiene en la primera que falla.
 - **SQL fácil de leer**: comentarios destacados (`!`, `?`, `TODO`, `*`, `//`), paréntesis de colores por nivel y sangría de colores. Cada uno se puede apagar.
 - **Elegir, copiar y buscar en los resultados**: parte del texto de una celda, una celda, varias o todas (**Ctrl + A**), también en el detalle de una fila; **Ctrl + F** busca sin distinguir mayúsculas ni tildes.
