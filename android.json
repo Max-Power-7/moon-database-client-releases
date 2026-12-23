@@ -1,15 +1,16 @@
 {
     "android":  {
-                    "version":  "1.1.0",
-                    "fecha":  "2026-12-22",
+                    "version":  "1.2.0",
+                    "fecha":  "2026-12-23",
                     "novedades":  [
-                                      "Bloqueo de la app con huella o PIN: al abrir y al volver después de un rato.",
-                                      "Con el bloqueo activado, las contraseñas guardadas quedan cifradas con tu PIN y la app no se ve en recientes.",
-                                      "Se activa, se cambia y se desactiva en Ajustes, en «Seguridad»."
+                                      "Resultados: elige varias celdas o todas y cópialas, elige una parte del texto de una celda y ve resaltado lo que buscas.",
+                                      "Cada sentencia que ejecutas queda marcada: ✓ si salió bien, ✕ si falló y – si no llegó a ejecutarse.",
+                                      "SQL más fácil de leer: comentarios destacados, paréntesis de colores y sangría de colores.",
+                                      "Carpetas para ordenar tus conexiones, y carpetas del teléfono para abrir sus scripts .sql uno a uno."
                                   ],
-                    "archivo":  "MoonDatabaseClient-1.1.0.apk",
-                    "url":  "https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.1.0/MoonDatabaseClient-1.1.0.apk",
-                    "bytes":  24810736,
-                    "sha256":  "70deb38ca714606df60d72899b261f8bd0b5fc8d2bdb6e283ccbcdc251088e4e"
+                    "archivo":  "MoonDatabaseClient-1.2.0.apk",
+                    "url":  "https://github.com/Max-Power-7/moon-database-client-releases/releases/download/android-v1.2.0/MoonDatabaseClient-1.2.0.apk",
+                    "bytes":  24911728,
+                    "sha256":  "da15349c29643f7faaa7fd981f73b9bf0cfcfa499c594bb70d23c5bd8cdc4f32"
                 }
 }

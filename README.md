@@ -11,13 +11,17 @@ Nace para reemplazar la extensión de VSCode «Database Client» y poder trabaja
 ## Descargar
 
 - **Windows** (10 u 11 de 64 bits): entra a [**Releases**](../../releases/latest), descarga `MoonDatabaseClient.exe` y ejecútalo; no necesita instalación.
-- **Android** (7.0 o posterior): descarga [`MoonDatabaseClient-1.1.0.apk`](../../releases/download/android-v1.1.0/MoonDatabaseClient-1.1.0.apk) en el teléfono, ábrelo y permite la instalación. Las versiones siguientes se avisan dentro de la app.
+- **Android** (7.0 o posterior): descarga [`MoonDatabaseClient-1.2.0.apk`](../../releases/download/android-v1.2.0/MoonDatabaseClient-1.2.0.apk) en el teléfono, ábrelo y permite la instalación. Las versiones siguientes se avisan dentro de la app.
 
 En Windows, tus datos (conexiones, historial, consultas guardadas y ajustes) quedan en `%APPDATA%\MoonDatabaseClient\`. Las contraseñas van al Administrador de credenciales de Windows, nunca a un archivo. En Android todo queda en la carpeta privada de la app, y las contraseñas, cifradas con el almacén de llaves del teléfono.
 
 En los dos puedes activar un **bloqueo con PIN** (en Android, también con huella): pide el PIN al abrir, vuelve a pedirlo después de un rato y deja las contraseñas cifradas con él. El PIN no se puede recuperar: si lo olvidas, se restablece borrando lo que Moon guarda en ese equipo, sin tocar tus bases de datos. El historial, las consultas y los datos de conexión que no son la contraseña no se cifran.
 
 ## Capturas
+
+![Script con sentencias aprobadas, una con error y una sin ejecutar, y una carpeta de scripts en el árbol](capturas/marcas.png)
+
+Una carpeta de scripts abierta en el árbol y el resultado de cada sentencia en su línea.
 
 ![Diagrama ER de una base de 41 tablas con las relaciones en tubería](capturas/diagrama-grande.png)
 
@@ -36,11 +40,11 @@ Diagrama ER de una base de 41 tablas y 75 llaves foráneas, con las relaciones e
 | --- | --- | --- | --- |
 | ![Explorador de una base con sus tablas](capturas/android-explorador.png) | ![Tabla editable con sus filas](capturas/android-tabla.png) | ![Hoja SQL con su resultado](capturas/android-hoja.png) | ![Diagrama ER de una tabla](capturas/android-diagrama.png) |
 
-El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con TLS y marca de producción, explorador, hojas SQL con sugerencias y barra de símbolos sobre el teclado, tablas y resultados editables, diseñador de tablas, diagrama ER, datos de prueba, dump, importar, exportar, documento de la base y gestor del servidor. Se conecta directo a tu servidor, sin cuenta ni intermediarios, y puede importar las conexiones de Windows (sin contraseñas). No incluye lo que depende de una PC: ventanas propias, terminal y atajos de teclado.
+El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con TLS y marca de producción, explorador, hojas SQL con sugerencias, barra de símbolos sobre el teclado y ✓ o ✕ en cada sentencia ejecutada, carpetas de scripts, tablas y resultados editables, diseñador de tablas, diagrama ER, datos de prueba, dump, importar, exportar, documento de la base y gestor del servidor. Se conecta directo a tu servidor, sin cuenta ni intermediarios, y puede importar las conexiones de Windows (sin contraseñas). No incluye lo que depende de una PC: ventanas propias, terminal y atajos de teclado.
 
 ## Qué hace en Windows
 
-- **Conexiones** agrupadas, con prueba antes de guardar y URL pegada (`mysql://…`, `postgres://…`). Una conexión o base marcada como **producción** pide confirmación antes de modificar datos o estructura.
+- **Conexiones** en carpetas que creas y ordenas arrastrando, con prueba antes de guardar y URL pegada (`mysql://…`, `postgres://…`). Una conexión o base marcada como **producción** pide confirmación antes de modificar datos o estructura.
 - **Bloqueo con PIN** al abrir, con **Ctrl + Shift + L** y tras un rato sin uso, sin cortar consultas ni perder hojas; cifra las contraseñas guardadas y hace esperar tras varios intentos fallidos.
 - **Árbol** cuyo botón SELECT abre la tabla ya consultada, que se maneja también con el teclado (flechas, Enter, Inicio y Fin), con bases, esquemas, tablas, vistas, procedimientos, funciones y triggers, hasta columnas, índices y triggers de cada tabla. Cada carpeta tiene un **«+»** que abre el diseñador de tablas o una plantilla lista para crear una vista, un procedimiento, una función o un trigger; la conexión ofrece **Nueva base de datos**.
 - **Seguridad**: los usuarios de cada conexión (`usuario@host` en MySQL y MariaDB, roles en PostgreSQL), con sus permisos a un clic y una plantilla para crear uno nuevo.
@@ -51,6 +55,10 @@ El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con 
 - **Resultados como tablas**: cada resultado de un `SELECT` se ve como una tabla, con páginas, orden y filtros por columna resueltos en el servidor; si lee de una sola tabla con llave primaria, lo editas ahí mismo y **Ctrl + S** guarda. El panel de resultados se cierra con su ✕ o se arrastra por su asa a otro grupo, a un borde o a una ventana propia.
 - **Grupos de pestañas**: arrastra una pestaña al borde de otra para dividir el área lado a lado o una encima de otra, como en VSCode; cada grupo con su tira y un divisor que se arrastra. La división vuelve al reabrir el programa.
 - **Pestañas y ventanas**: reordénalas arrastrándolas o suéltalas fuera para abrirlas en una ventana propia (por ejemplo, en otro monitor); al cerrarla vuelven a la principal.
+- **✓ y ✕ en cada sentencia**: al ejecutar, cada una queda en verde con su tiempo o en rojo con su error. Se detiene en la primera que falla.
+- **SQL fácil de leer**: comentarios destacados (`!`, `?`, `TODO`, `*`, `//`), paréntesis de colores por nivel y sangría de colores. Cada uno se puede apagar.
+- **Elegir, copiar y buscar en los resultados**: parte del texto de una celda, una celda, varias o todas (**Ctrl + A**), también en el detalle de una fila; **Ctrl + F** busca sin distinguir mayúsculas ni tildes.
+- **Carpetas de scripts**: abre una carpeta de la PC en el árbol y recorre sus `.sql`; los demás archivos de texto se ven en solo lectura.
 - **Archivos .sql**: ábrelos con **Ctrl + O** o arrástralos a la ventana; se guardan con sus saltos de línea originales.
 - **Sesión**: al cerrar y volver a abrir vuelven tus pestañas (también las hojas sin guardar), el árbol desplegado y la ventana como estaba.
 - **Tablas editables**: consulta editable en varias líneas, paginación numerada, detalle de cada fila, «ver fila relacionada» en las llaves foráneas, formulario para insertar, **casillas para marcar filas** y borrarlas juntas, orden por columna, una **lupa para elegir las columnas** que se ven y un **filtro por valores** con casillas en cada columna, que filtra la página o agrega la condición a la consulta. **Ctrl + S** guarda todo en una transacción: si algo falla, no se guarda nada.
@@ -78,6 +86,9 @@ El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con 
 | RePág / AvPág en las sugerencias | Saltar una página de la lista |
 | Ctrl + + / − / 0 o Ctrl + rueda | Zoom de toda la ventana, código incluido |
 | Ctrl + O | Abrir un archivo .sql |
+| Ctrl + Shift + O | Abrir una carpeta con scripts |
+| Ctrl + C · Ctrl + Shift + C en los resultados | Copiar lo elegido · con los títulos |
+| Ctrl + A · Ctrl + F en los resultados | Elegir todo · buscar |
 | Ctrl + , | Ajustes |
 | Alt + B | Mostrar u ocultar el panel |
 | Ctrl + 1 … 9 | Ir a la pestaña en esa posición |
