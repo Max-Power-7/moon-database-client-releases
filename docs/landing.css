@@ -657,6 +657,312 @@ footer p {
     }
 }
 
+/* ───────── Movimiento de la página (vida.js pone la clase `viva`) ───────── */
+
+.mar__filas,
+.cielo__relaciones {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+/* Detrás del texto y delante de las estrellas, que ahí van atenuadas. */
+.cielo__relaciones {
+    z-index: -1;
+}
+.mar .mar__filas {
+    mask-image: linear-gradient(#000 72%, transparent);
+}
+.viva .mar {
+    background: linear-gradient(var(--mar-1), var(--mar-2));
+}
+.viva .reflejo {
+    display: none;
+}
+.viva .cielo i:nth-child(3n) {
+    animation: parpadear 3.4s ease-in-out infinite alternate;
+}
+.viva .cielo i:nth-child(5n) {
+    animation-duration: 5.1s;
+    animation-delay: -2s;
+}
+.viva .cielo i.nueva {
+    animation: caer 0.9s ease-out backwards;
+}
+.cielo i.elegida {
+    translate: -50% -50%;
+    background: var(--ambar);
+    opacity: 1;
+}
+@keyframes parpadear {
+    to {
+        opacity: 0.2;
+    }
+}
+.viva .luna {
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    will-change: transform;
+}
+.viva .luna.agarrada {
+    cursor: grabbing;
+}
+
+/* La hoja se escribe sola, letra por letra. */
+.escribiendo code {
+    display: inline-block;
+    clip-path: inset(0 100% 0 0);
+    animation: escribir 1s steps(32) forwards;
+}
+.escribiendo li:nth-child(1) code {
+    animation-delay: 0.7s;
+}
+.escribiendo li:nth-child(2) code {
+    animation-delay: 1.7s;
+}
+.escribiendo li:nth-child(3) code {
+    animation-delay: 2.7s;
+}
+@keyframes escribir {
+    to {
+        clip-path: inset(0);
+    }
+}
+.hoja button.ejecutada {
+    animation: ejecutar 0.8s ease-out;
+}
+@keyframes ejecutar {
+    from {
+        background: var(--acento);
+    }
+}
+
+/* Títulos: cada palabra se selecciona como una celda y recién ahí se lee. */
+.viva .celda {
+    position: relative;
+    display: inline-block;
+    color: transparent;
+}
+.viva .celda::after {
+    content: "";
+    position: absolute;
+    inset: 0.02em -0.05em;
+    border-radius: 0.1em;
+    background: var(--acento);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+.cuidado .celda::after {
+    background: #06202e;
+}
+.leida .celda {
+    animation: leer 0s calc(var(--n) * 85ms + 0.3s) forwards;
+}
+.leida .celda::after {
+    animation: seleccionar 0.62s calc(var(--n) * 85ms) cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+@keyframes leer {
+    to {
+        color: inherit;
+    }
+}
+@keyframes seleccionar {
+    0% {
+        transform: scaleX(0);
+    }
+    49% {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+    50% {
+        transform: scaleX(1);
+        transform-origin: right;
+    }
+    100% {
+        transform: scaleX(0);
+        transform-origin: right;
+    }
+}
+
+/* Capturas */
+.viva .ventana {
+    transform-origin: 50% 100%;
+    will-change: transform;
+}
+.viva .ventana,
+.viva .panel img {
+    cursor: none;
+}
+.lupa {
+    position: fixed;
+    z-index: 5;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    border: 3px solid var(--luna-1);
+    background-color: var(--panel);
+    background-repeat: no-repeat;
+    box-shadow:
+        0 0 60px color-mix(in srgb, var(--luna-2) 55%, transparent),
+        inset 0 0 26px #04101c80;
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.5;
+    transition:
+        opacity 0.18s,
+        scale 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.lupa.activa {
+    opacity: 1;
+    scale: 1;
+}
+/* Al elegir una ficha, la captura llega por filas, como el resultado de una consulta. */
+.viva .panel img {
+    animation: traer 0.75s steps(14);
+}
+.viva .panel h3,
+.viva .panel p {
+    animation: asomar 0.45s ease-out;
+}
+@keyframes traer {
+    from {
+        clip-path: inset(0 0 100% 0);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+@keyframes asomar {
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+}
+.viva .fichas button {
+    transition:
+        transform 0.3s cubic-bezier(0.2, 1.8, 0.4, 1),
+        background 0.2s;
+}
+.viva .fichas button:hover {
+    transform: translateY(-4px);
+}
+.viva .fichas [aria-selected="true"] {
+    transform: scale(1.06);
+}
+
+/* Cuidado de los datos: tableros de celdas */
+.tablero {
+    display: grid;
+    grid-template-columns: repeat(7, 15px);
+    grid-auto-rows: 11px;
+    gap: 4px;
+    margin-bottom: 20px;
+}
+.tablero i {
+    border-radius: 3px;
+    background: #06202e;
+    opacity: 0.16;
+    transition:
+        opacity 0.12s,
+        scale 0.2s,
+        background 0.12s;
+}
+.tablero .llena {
+    opacity: 1;
+}
+.tablero .duda {
+    opacity: 1;
+    scale: 1.25;
+    background: #ffb52e;
+}
+
+/* Teléfonos: salen del mismo mazo y se reparten. */
+.viva .telefonos figure {
+    transition:
+        transform 1s cubic-bezier(0.2, 1.25, 0.35, 1),
+        opacity 0.4s;
+}
+.viva .telefonos:not(.repartidos) figure {
+    opacity: 0;
+    transform: translate(calc(var(--mazo, 0) * 106%), 90px) rotate(calc(var(--mazo, 0) * -10deg));
+}
+.viva .telefonos figure:nth-child(1) {
+    --mazo: 1;
+}
+.viva .telefonos figure:nth-child(2) {
+    transition-delay: 0.1s;
+}
+.viva .telefonos figure:nth-child(3) {
+    --mazo: -1;
+    transition-delay: 0.2s;
+}
+.viva .telefonos.repartidos figure:hover {
+    transform: translateY(-18px) rotate(-2.5deg) scale(1.05);
+    transition-delay: 0s;
+}
+
+/* Descargas: luz de luna que sigue al cursor. */
+.viva .equipos article {
+    background:
+        radial-gradient(
+            340px circle at var(--mx, 50%) var(--my, -120px),
+            color-mix(in srgb, var(--luna-2) 34%, transparent),
+            transparent
+        ),
+        var(--panel);
+}
+.chispa {
+    position: fixed;
+    z-index: 6;
+    width: 15px;
+    height: 9px;
+    border-radius: 3px;
+    background: var(--acento);
+    pointer-events: none;
+    animation: deshacer 0.95s cubic-bezier(0.1, 0.7, 0.4, 1) forwards;
+}
+.chispa.ambar {
+    background: #f5b94a;
+}
+@keyframes deshacer {
+    to {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) rotate(50deg);
+    }
+}
+
+/* Preguntas: se abren deslizando. */
+@supports (interpolate-size: allow-keywords) {
+    .viva {
+        interpolate-size: allow-keywords;
+    }
+    .viva details::details-content {
+        height: 0;
+        overflow: clip;
+        transition:
+            height 0.35s ease,
+            content-visibility 0.35s allow-discrete;
+    }
+    .viva details[open]::details-content {
+        height: auto;
+    }
+}
+
+/* El mar del pie, detrás de los créditos */
+.viva footer {
+    position: relative;
+    isolation: isolate;
+    padding-top: 150px;
+    background: linear-gradient(var(--fondo-2), var(--mar-1) 0, var(--mar-2));
+}
+footer .mar__filas {
+    z-index: -1;
+    height: 190px;
+    mask-image: linear-gradient(transparent, #000 18%, #000 45%, transparent);
+}
+
 /* Movimiento: el reflejo titila y las estrellas nuevas caen a su sitio */
 @keyframes titilar {
     50% {
