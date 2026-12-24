@@ -211,9 +211,14 @@ nav svg {
     stroke-linecap: round;
 }
 /* Como en Moon, el botón muestra adónde se pasa: sol de noche y luna de día. */
-:root:not([data-tema="dia"]) nav svg:last-child,
-[data-tema="dia"] nav svg:first-child {
+:root:not([data-tema="dia"]) #tema svg:last-child,
+[data-tema="dia"] #tema svg:first-child,
+#sonido[aria-pressed="true"] .sin,
+#sonido[aria-pressed="false"] .con {
     display: none;
+}
+#tema + #sonido {
+    margin-left: -20px;
 }
 .entrada {
     display: grid;
@@ -605,11 +610,14 @@ footer p {
         gap: 0 20px;
     }
     .marca {
-        width: calc(100% - 64px);
+        width: calc(100% - 112px);
     }
     nav button {
         order: 1;
         margin-left: auto;
+    }
+    #tema + #sonido {
+        margin-left: -16px;
     }
     nav a:not(.marca) {
         order: 2;

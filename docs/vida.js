@@ -4,7 +4,8 @@
  * La idea es una sola: la página es una base de datos de noche. El mar son filas que ondulan, las estrellas se
  * relacionan como tablas de un diagrama ER, y lo que aparece lo hace como celdas que se llenan.
  *
- * Se carga después de `landing.js` y usa sus funciones (`buscar`, `ubicar`, `cambiarTema`, `esDia`).
+ * Se carga después de `landing.js` y usa sus funciones (`buscar`, `ubicar`, `cambiarTema`, `esDia`)
+ * y las de `sonido.js` (`sonar`, `cantar`).
  */
 if (!quieto.matches) {
     const todos = (selector, dentro = document) => [...dentro.querySelectorAll(selector)];
@@ -176,7 +177,10 @@ if (!quieto.matches) {
         Object.assign(puntero, enPortada(evento), { dentro: true });
         const hondo = puntero.y - horizonte();
         const recorrido = Math.hypot(puntero.x - antes.x, puntero.y - antes.y);
-        if (hondo > 0 && recorrido > 5 && Math.random() < 0.3) mar.tocar(puntero.x, hondo, 0.35);
+        if (hondo > 0 && recorrido > 5 && Math.random() < 0.3) {
+            mar.tocar(puntero.x, hondo, 0.35);
+            if (!arrastre.desde) sonar("onda", { x: puntero.x / portada.clientWidth, y: mar.hondura(hondo) });
+        }
     });
     portada.addEventListener("pointerleave", () => (puntero.dentro = false));
 
@@ -186,7 +190,11 @@ if (!quieto.matches) {
 
         // 1. En el mar, una onda que levanta las filas.
         const hondo = punto.y - horizonte();
-        if (hondo > 0) return mar.tocar(punto.x, hondo, 1.5);
+        const lado = punto.x / portada.clientWidth;
+        if (hondo > 0) {
+            sonar("agua", { x: lado, y: mar.hondura(hondo) });
+            return mar.tocar(punto.x, hondo, 1.5);
+        }
         if (esDia()) return;
 
         // 2. En el cielo, una estrella nueva relacionada con las dos más cercanas.
@@ -197,7 +205,12 @@ if (!quieto.matches) {
         estrella.className = "nueva elegida";
         ubicar(estrella);
         cielo.append(estrella);
-        for (const { nodo } of vecinas) relaciones.push({ a: estrella, b: nodo, crece: 0 });
+        sonar("estrella", { x: lado, y: punto.y / horizonte() });
+        vecinas.forEach(({ nodo, x: otra }, n) => {
+            relaciones.push({ a: estrella, b: nodo, crece: 0 });
+            // La línea tarda unos 0,4 s en llegar a la otra estrella.
+            setTimeout(sonar, 420 + n * 90, "relacion", { x: otra / portada.clientWidth, n });
+        });
         if (relaciones.length > 60) relaciones.splice(0, 2);
     });
 
@@ -217,16 +230,21 @@ if (!quieto.matches) {
             caja.width - izquierda - luna.clientWidth + 60
         );
         arrastre.y = entre(evento.clientY - arrastre.desde.y, -60, caja.height);
+        cantar({ x: (evento.clientX - caja.left) / caja.width, y: alturaLuna() / horizonte() });
     });
     const soltar = () => {
         if (!arrastre.desde) return;
         arrastre.desde = null;
         luna.classList.remove("agarrada");
+        cantar();
+        const lado = mar.lunaX / portada.clientWidth;
         if (alturaLuna() > horizonte() - 20) {
             cambiarTema();
+            sonar("hundir", { x: lado });
+            setTimeout(sonarTema, 520);
             mar.tocar(mar.lunaX, 40, 2.2);
             Object.assign(arrastre, { x: 0, vx: 0, vy: 0 });
-        }
+        } else if (Math.hypot(arrastre.x, arrastre.y) > 12) sonar("soltar", { x: lado });
     };
     luna.addEventListener("pointerup", soltar);
     luna.addEventListener("pointercancel", soltar);
@@ -356,7 +374,11 @@ if (!quieto.matches) {
     const marPie = new Mar(pie);
     pie.addEventListener("pointermove", (evento) => {
         const caja = pie.getBoundingClientRect();
-        if (Math.random() < 0.2) marPie.tocar(evento.clientX - caja.left, evento.clientY - caja.top, 0.5);
+        const [x, y] = [evento.clientX - caja.left, evento.clientY - caja.top];
+        if (Math.random() < 0.2) {
+            marPie.tocar(x, y, 0.5);
+            sonar("onda", { x: x / caja.width, y: marPie.hondura(y) });
+        }
         marPie.lunaX += (evento.clientX - caja.left - marPie.lunaX) * 0.08;
     });
 

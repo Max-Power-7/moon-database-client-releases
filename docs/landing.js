@@ -84,7 +84,12 @@ function cambiarTema() {
     }
     anunciarTema();
 }
-buscar("#tema")?.addEventListener("click", cambiarTema);
+/** Sonido del momento del día al que se acaba de pasar. */
+const sonarTema = () => sonar(esDia() ? "dia" : "noche");
+buscar("#tema")?.addEventListener("click", () => {
+    cambiarTema();
+    sonarTema();
+});
 anunciarTema();
 
 /* ───────── Hoja de la portada ───────── */
@@ -122,7 +127,14 @@ const ORDENES = {
 };
 buscar("#hoja")?.addEventListener("click", (evento) => {
     const orden = evento.target.closest("[data-orden]")?.dataset.orden;
-    if (orden) buscar("#resultado").textContent = ORDENES[orden]();
+    if (!orden) return;
+    const antes = cielo.childElementCount;
+    buscar("#resultado").textContent = ORDENES[orden]();
+    // La muestra que se ejecuta sola va en silencio.
+    if (!evento.isTrusted) return;
+    if (orden === "luna") sonar("luna", { n: siguiente });
+    else if (orden === "hora") sonarTema();
+    else sonar(cielo.childElementCount > antes ? "lluvia" : "vacio");
 });
 
 /* ───────── Fichas de funciones ───────── */
@@ -140,10 +152,16 @@ function elegir(ficha, enfocar = false) {
     if (enfocar) ficha.focus();
 }
 fichas.forEach((ficha, i) => {
-    ficha.addEventListener("click", () => elegir(ficha));
+    ficha.addEventListener("click", () => {
+        elegir(ficha);
+        sonar("celda", { n: 3 + i, x: i / (fichas.length - 1) });
+    });
     ficha.addEventListener("keydown", (evento) => {
         const paso = { ArrowRight: 1, ArrowLeft: -1 }[evento.key];
-        if (paso) elegir(fichas[(i + paso + fichas.length) % fichas.length], true);
+        if (!paso) return;
+        const otra = (i + paso + fichas.length) % fichas.length;
+        elegir(fichas[otra], true);
+        sonar("celda", { n: 3 + otra, x: otra / (fichas.length - 1) });
     });
 });
 if (fichas.length) elegir(fichas[0]);
