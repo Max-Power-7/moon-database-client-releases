@@ -11,7 +11,7 @@ Nace para reemplazar la extensión de VSCode «Database Client» y poder trabaja
 ## Descargar
 
 - **Windows** (10 u 11 de 64 bits): entra a [**Releases**](../../releases/latest), descarga `MoonDatabaseClient.exe` y ejecútalo; no necesita instalación.
-- **Android** (7.0 o posterior): descarga [`MoonDatabaseClient-1.3.0.apk`](../../releases/download/android-v1.3.0/MoonDatabaseClient-1.3.0.apk) en el teléfono, ábrelo y permite la instalación. Las versiones siguientes se avisan dentro de la app.
+- **Android** (7.0 o posterior): descarga [`MoonDatabaseClient-1.3.1.apk`](../../releases/download/android-v1.3.1/MoonDatabaseClient-1.3.1.apk) en el teléfono, ábrelo y permite la instalación. Las versiones siguientes se avisan dentro de la app.
 
 En Windows, tus datos (conexiones, historial, consultas guardadas y ajustes) quedan en `%APPDATA%\MoonDatabaseClient\`. Las contraseñas van al Administrador de credenciales de Windows, nunca a un archivo. En Android todo queda en la carpeta privada de la app, y las contraseñas, cifradas con el almacén de llaves del teléfono.
 
