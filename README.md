@@ -49,14 +49,18 @@ El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con 
 - **Árbol** cuyo botón SELECT abre la tabla ya consultada, que se maneja también con el teclado (flechas, Enter, Inicio y Fin), con bases, esquemas, tablas, vistas, procedimientos, funciones y triggers, hasta columnas, índices y triggers de cada tabla. Cada carpeta tiene un **«+»** que abre el diseñador de tablas o una plantilla lista para crear una vista, un procedimiento, una función o un trigger; la conexión ofrece **Nueva base de datos**.
 - **Seguridad**: los usuarios de cada conexión (`usuario@host` en MySQL y MariaDB, roles en PostgreSQL), con sus permisos a un clic y una plantilla para crear uno nuevo.
 - **Abrir terminal**: una consola con `mysql` o `psql` ya conectado a la base, sin poner la contraseña en la línea de órdenes.
-- **Sin ratón**: Tab recorre los botones en orden con un borde de foco, **F6** salta entre el árbol, las pestañas, el contenido, los resultados y la barra de estado, **Ctrl + 1…8** va a un grupo como en VSCode y **Alt + 1…9**, a la pestaña en esa posición.
+- **Sin ratón**: Tab recorre los botones en orden con un borde de foco, **F6** salta entre el árbol, las pestañas, el contenido, los resultados y la barra de estado, **Ctrl + 1…8** va a un panel como en VSCode y **Alt + 1…9**, a la pestaña en esa posición.
 - **Hojas SQL** con colores, **autocompletado** de tablas y columnas (también de otras bases y tras un alias), **Ctrl + }** o **Ctrl + /** para comentar líneas, ejecución de la selección, la sentencia del cursor o toda la hoja, y consultas guardadas.
 - **Editor al estilo VSCode**: números de línea, cursor animado, **formateo** con **Shift + Alt + F**, **errores de sintaxis subrayados** mientras escribes, copiar y mover líneas, RePág y AvPág, pares que se cierran solos, botones **«Ejecutar | Seleccionar»** sobre cada sentencia y atajos como **Ctrl + C** de la línea entera, **Ctrl + D** y **Ctrl + ] / [**. Puede copiar la letra, el cursor y la sangría de tu VSCode, y usar **tus fuentes instaladas** (por ejemplo, Cascadia Code, con sus ligaduras) en el código y en la interfaz.
 - **Formateo a tu gusto**: lo corto en una línea y lo largo partido por cláusulas, con opciones como las de Prettier (ancho de línea, sangría, mayúsculas, comas, condiciones…) y una muestra que cambia al tocarlas.
 - **Configuración en un archivo**: exporta todos los ajustes y las conexiones (sin contraseñas) a un `settings.json` e impórtalos en otra PC.
 - **Nada se pierde al cerrar**: un script sin guardar ofrece guardarlo antes de cerrarse, y el clic derecho de su pestaña tiene «Guardar» y «Guardar como…».
 - **Resultados como tablas**: cada resultado de un `SELECT` se ve como la pestaña de una tabla, con sus secciones, su consulta (que cambias sin tocar el script), páginas, orden y filtros por columna resueltos en el servidor; si lee de una sola tabla con llave primaria, lo editas ahí mismo y **Ctrl + S** guarda. El panel de resultados se cierra con su ✕ o se arrastra por su asa a otro grupo, a un borde o a una ventana propia.
-- **Grupos de pestañas**: arrastra una pestaña al borde de otra para dividir el área lado a lado o una encima de otra, como en VSCode; cada grupo con su tira y un divisor que se arrastra. La división vuelve al reabrir el programa.
+- **Resultados en paneles divididos**: **Ctrl + Shift + D** (o el clic derecho en la lista de resultados) muestra todos los de un script, o los que marques con Ctrl + clic, repartidos por la pantalla. Si son muchos, varios comparten un panel para que todo se lea; **Ctrl + Shift + M** los acomoda de otra forma.
+- **Paneles**: arrastra una pestaña al borde de otra para dividir el área lado a lado o una encima de otra, como en VSCode; cada panel con su tira y un divisor que se arrastra. La división vuelve al reabrir el programa.
+- **Grupos de pestañas** con nombre y color, como en un navegador: **Alt + G** agrupa, un clic en el nombre pliega y arrastrarlo mueve el grupo entero.
+- **Selección de varias pestañas** con **Ctrl + clic** y **Ctrl + Shift + clic**, para cerrarlas, moverlas o agruparlas juntas.
+- **Ajustes por secciones** y **atajos que se cambian**: todas las teclas en una lista con buscador, con aviso si una combinación ya se usa.
 - **Pestañas y ventanas**: reordénalas arrastrándolas o suéltalas fuera para abrirlas en una ventana propia (por ejemplo, en otro monitor); al cerrarla vuelven a la principal. Con muchas abiertas, la tira se desplaza sola hasta la activa.
 - **Buscar y reemplazar** en el editor con **Ctrl + F** y **Ctrl + H**: mayúsculas, palabra completa, expresiones regulares y solo en lo elegido.
 - **Buscar en todo** con **Ctrl + Shift + F**: las hojas abiertas y los archivos de tus carpetas.
@@ -82,6 +86,8 @@ El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con 
 - **20 temas** de interfaz (17 oscuros y 3 claros) y **11 temas** para el código, por separado; un solo zoom para toda la ventana con **Ctrl + + / − / 0**, ajustes que se aplican al momento y pantalla completa con **F11**.
 
 ## Atajos
+
+Son los de fábrica: se cambian en Ajustes → Atajos de teclado.
 
 | Atajo | Acción |
 | --- | --- |
@@ -111,7 +117,10 @@ El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con 
 | Ctrl + A · Ctrl + F en los resultados | Elegir todo · buscar |
 | Ctrl + , | Ajustes |
 | Ctrl + B o Alt + B | Mostrar u ocultar el panel |
-| Ctrl + 1 … 8 · Alt + 1 … 9 | Ir al grupo · a la pestaña en esa posición |
+| Ctrl + 1 … 8 · Alt + 1 … 9 | Ir al panel · a la pestaña en esa posición |
+| Ctrl + clic · Ctrl + Shift + clic en las pestañas | Sumar una a la selección · seleccionar hasta ahí |
+| Alt + G | Agrupar las pestañas seleccionadas |
+| Ctrl + Shift + D · Ctrl + Shift + M | Resultados en paneles divididos · acomodarlos de otra forma |
 | F6 / Shift + F6 | Pasar a la región siguiente o anterior |
 | Tab / Shift + Tab | Recorrer los botones y campos |
 | Ctrl + Shift + L | Bloquear Moon (con un PIN creado) |
