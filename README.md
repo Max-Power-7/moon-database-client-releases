@@ -49,10 +49,13 @@ El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con 
 - **Árbol** cuyo botón SELECT abre la tabla ya consultada, que se maneja también con el teclado (flechas, Enter, Inicio y Fin), con bases, esquemas, tablas, vistas, procedimientos, funciones y triggers, hasta columnas, índices y triggers de cada tabla. Cada carpeta tiene un **«+»** que abre el diseñador de tablas o una plantilla lista para crear una vista, un procedimiento, una función o un trigger; la conexión ofrece **Nueva base de datos**.
 - **Seguridad**: los usuarios de cada conexión (`usuario@host` en MySQL y MariaDB, roles en PostgreSQL), con sus permisos a un clic y una plantilla para crear uno nuevo.
 - **Abrir terminal**: una consola con `mysql` o `psql` ya conectado a la base, sin poner la contraseña en la línea de órdenes.
-- **Sin ratón**: Tab recorre los botones en orden con un borde de foco, **F6** salta entre el árbol, las pestañas, el contenido, los resultados y la barra de estado, y **Ctrl + 1…9** va a la pestaña en esa posición.
+- **Sin ratón**: Tab recorre los botones en orden con un borde de foco, **F6** salta entre el árbol, las pestañas, el contenido, los resultados y la barra de estado, **Ctrl + 1…8** va a un grupo como en VSCode y **Alt + 1…9**, a la pestaña en esa posición.
 - **Hojas SQL** con colores, **autocompletado** de tablas y columnas (también de otras bases y tras un alias), **Ctrl + }** o **Ctrl + /** para comentar líneas, ejecución de la selección, la sentencia del cursor o toda la hoja, y consultas guardadas.
 - **Editor al estilo VSCode**: números de línea, cursor animado, **formateo** con **Shift + Alt + F**, **errores de sintaxis subrayados** mientras escribes, copiar y mover líneas, RePág y AvPág, pares que se cierran solos, botones **«Ejecutar | Seleccionar»** sobre cada sentencia y atajos como **Ctrl + C** de la línea entera, **Ctrl + D** y **Ctrl + ] / [**. Puede copiar la letra, el cursor y la sangría de tu VSCode, y usar **tus fuentes instaladas** (por ejemplo, Cascadia Code, con sus ligaduras) en el código y en la interfaz.
-- **Resultados como tablas**: cada resultado de un `SELECT` se ve como una tabla, con páginas, orden y filtros por columna resueltos en el servidor; si lee de una sola tabla con llave primaria, lo editas ahí mismo y **Ctrl + S** guarda. El panel de resultados se cierra con su ✕ o se arrastra por su asa a otro grupo, a un borde o a una ventana propia.
+- **Formateo a tu gusto**: lo corto en una línea y lo largo partido por cláusulas, con opciones como las de Prettier (ancho de línea, sangría, mayúsculas, comas, condiciones…) y una muestra que cambia al tocarlas.
+- **Configuración en un archivo**: exporta todos los ajustes y las conexiones (sin contraseñas) a un `settings.json` e impórtalos en otra PC.
+- **Nada se pierde al cerrar**: un script sin guardar ofrece guardarlo antes de cerrarse, y el clic derecho de su pestaña tiene «Guardar» y «Guardar como…».
+- **Resultados como tablas**: cada resultado de un `SELECT` se ve como la pestaña de una tabla, con sus secciones, su consulta (que cambias sin tocar el script), páginas, orden y filtros por columna resueltos en el servidor; si lee de una sola tabla con llave primaria, lo editas ahí mismo y **Ctrl + S** guarda. El panel de resultados se cierra con su ✕ o se arrastra por su asa a otro grupo, a un borde o a una ventana propia.
 - **Grupos de pestañas**: arrastra una pestaña al borde de otra para dividir el área lado a lado o una encima de otra, como en VSCode; cada grupo con su tira y un divisor que se arrastra. La división vuelve al reabrir el programa.
 - **Pestañas y ventanas**: reordénalas arrastrándolas o suéltalas fuera para abrirlas en una ventana propia (por ejemplo, en otro monitor); al cerrarla vuelven a la principal. Con muchas abiertas, la tira se desplaza sola hasta la activa.
 - **Buscar y reemplazar** en el editor con **Ctrl + F** y **Ctrl + H**: mayúsculas, palabra completa, expresiones regulares y solo en lo elegido.
@@ -61,7 +64,7 @@ El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con 
 - **Recorrer un script**: **F9** ejecuta y pasa a la siguiente, **Alt + Enter** va de la sentencia a su resultado, **Alt + F8** a la que falló y **F12** abre la tabla bajo el cursor.
 - **Paleta** con todas las acciones (**Ctrl + Shift + P**), lista de sentencias, volver al lugar anterior y pestañas fijadas.
 - **Vista previa de archivos `.md`**: tablas, tareas, imágenes y el SQL en colores.
-- **Moverse sin ratón entre lo abierto**: **Ctrl + P** busca entre las pestañas y los archivos de tus carpetas, **Ctrl + Shift + T** reabre la última cerrada y, en los resultados, **Ctrl + Tab**, **Ctrl + 1…9** y **Ctrl + RePág / AvPág** pasan de uno a otro.
+- **Moverse sin ratón entre lo abierto**: **Ctrl + P** busca entre las pestañas y los archivos de tus carpetas, **Ctrl + Shift + T** reabre la última cerrada y, en los resultados, **Ctrl + Tab**, **Alt + 1…9** y **Ctrl + RePág / AvPág** pasan de uno a otro.
 - **✓ y ✕ en cada sentencia**: al ejecutar, cada una queda en verde con su tiempo o en rojo con su error. Se detiene en la primera que falla.
 - **SQL fácil de leer**: comentarios destacados (`!`, `?`, `TODO`, `*`, `//`), paréntesis de colores por nivel, líneas que unen cada par y sangría de colores. Cada uno se puede apagar.
 - **Elegir, copiar y buscar en los resultados**: parte del texto de una celda, una celda, varias o todas (**Ctrl + A**), también en el detalle de una fila, y los **nombres de las columnas** con un clic; **Ctrl + F** busca sin distinguir mayúsculas ni tildes, también en los nombres de las filas desplegadas.
@@ -108,7 +111,7 @@ El mismo núcleo del programa de Windows, adaptado al teléfono: conexiones con 
 | Ctrl + A · Ctrl + F en los resultados | Elegir todo · buscar |
 | Ctrl + , | Ajustes |
 | Ctrl + B o Alt + B | Mostrar u ocultar el panel |
-| Ctrl + 1 … 9 | Ir a la pestaña en esa posición |
+| Ctrl + 1 … 8 · Alt + 1 … 9 | Ir al grupo · a la pestaña en esa posición |
 | F6 / Shift + F6 | Pasar a la región siguiente o anterior |
 | Tab / Shift + Tab | Recorrer los botones y campos |
 | Ctrl + Shift + L | Bloquear Moon (con un PIN creado) |
